@@ -1,6 +1,6 @@
 # Privacy Policy
 
-**Last updated:** June 2026
+**Last updated:** December 2026
 
 ## Scope
 
@@ -41,9 +41,9 @@ You are always in control of whether to send a bug report.
 
 When you use ha-mcp, your MCP client accesses data from your Home Assistant instance, including entity states, automations, and device information. This data:
 
-- Is processed by your MCP client application
-- Is subject to your MCP client's privacy policy
-- Is NOT collected, stored, or transmitted by ha-mcp
+- Is processed by your MCP client application, which sends it to the AI provider if you use a cloud assistant such as Claude or ChatGPT
+- Is subject to the privacy policy of your MCP client and AI provider
+- Is NOT collected by the ha-mcp project
 
 ## Services Ha-mcp Communicates With
 
@@ -75,5 +75,5 @@ For privacy-related questions or concerns:
 | Anonymous telemetry | Not currently implemented (planned; will follow your Home Assistant analytics/telemetry setting, override-able) |
 | Personal data collected | None |
 | Bug reports | User-approved only |
-| Local processing | Yes |
-| Third-party data sharing | None |
+| Where ha-mcp runs | On your own hardware |
+| Third-party data sharing | None by the ha-mcp project; your AI assistant's provider receives what the assistant reads |

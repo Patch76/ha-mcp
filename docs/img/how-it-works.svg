@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 300" role="img" aria-labelledby="title" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">
+  <title id="title">You ask your AI app, HA-MCP runs its tools in Home Assistant, and the app answers you</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 10 5 0 10z" fill="#4a5568"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="958" height="298" rx="18" fill="#f7fafc" stroke="#cbd5e0" stroke-width="2"/>
+
+  <g fill="#ffffff" stroke-width="3">
+    <rect x="30" y="60" width="230" height="180" rx="16" stroke="#718096"/>
+    <rect x="350" y="60" width="230" height="180" rx="16" stroke="#718096"/>
+    <rect x="700" y="60" width="230" height="180" rx="16" stroke="#0288d1"/>
+  </g>
+
+  <g fill="#1a202c" font-size="26" font-weight="700">
+    <text x="145" y="108">You</text>
+    <text x="465" y="108">Your AI app</text>
+    <text x="815" y="108">Home Assistant</text>
+  </g>
+  <g fill="#2d3748" font-size="20">
+    <text x="145" y="150">“Turn on the porch</text>
+    <text x="145" y="177">light at sunset”</text>
+    <text x="465" y="150">understands you and</text>
+    <text x="465" y="177">picks the right tools</text>
+    <text x="815" y="150">gets a new</text>
+    <text x="815" y="177">automation</text>
+  </g>
+
+  <g stroke="#4a5568" stroke-width="3" fill="none" marker-end="url(#arrow)">
+    <path d="M268 125H342"/>
+    <path d="M342 185H268"/>
+    <path d="M588 105H692"/>
+    <path d="M692 205H588"/>
+  </g>
+  <g fill="#4a5568" font-size="17">
+    <text x="305" y="112">ask</text>
+    <text x="305" y="212">answer</text>
+    <text x="640" y="232">result</text>
+  </g>
+
+  <rect x="588" y="132" width="104" height="46" rx="23" fill="#01579b"/>
+  <text x="640" y="162" fill="#ffffff" font-size="20" font-weight="700">HA-MCP</text>
+</svg>

@@ -1,5 +1,3 @@
-> **Breaking change (v7.3.0):** `ha_config_set_yaml` has been moved to [beta](docs/beta.md).
-
 <div align="center">
   <img src="https://raw.githubusercontent.com/homeassistant-ai/ha-mcp/master/docs/img/ha-mcp-logo.png" alt="Home Assistant MCP Server Logo" width="300"/>
 
@@ -21,7 +19,13 @@
   </p>
 
   <p align="center">
-    <em>Configure and automate Home Assistant with Claude, ChatGPT, and other AI assistants.</em>
+    <b>HA-MCP connects your AI assistant to Home Assistant.</b><br>
+    Say what you want in plain words, and Claude, ChatGPT or another assistant builds, changes and troubleshoots your smart home for you.
+  </p>
+
+  <p align="center">
+    <a href="https://homeassistant-ai.github.io/ha-mcp/setup/"><img src="https://img.shields.io/badge/Open_Setup_Wizard-4A90D9?style=for-the-badge" alt="Open Setup Wizard" height="40"></a>
+    <a href="https://my.home-assistant.io/redirect/marketplace_repository/?owner=homeassistant-ai&amp;repository=ha-mcp&amp;category=integration"><img src="https://my.home-assistant.io/badges/marketplace_repository.svg" alt="Open HA-MCP in the Home Assistant Marketplace" height="40"></a>
   </p>
 </div>
 
@@ -31,27 +35,71 @@
 
 ---
 
+## 💬 What Can You Do With It?
+
+Just talk to your AI assistant. Some examples:
+
+| You Say | What Happens |
+|---------|--------------|
+| *"Create an automation that turns on the porch light at sunset"* | Creates the automation with proper triggers and actions |
+| *"Add a weather card to my dashboard"* | Adds the card to your dashboard |
+| *"The motion sensor automation isn't working, debug it"* | Analyzes execution traces, identifies the issue, suggests fixes |
+| *"Make my morning routine automation also turn on the coffee maker"* | Reads the existing automation, adds the new action, updates it |
+| *"Create a script that sets movie mode: dim lights, close blinds, turn on TV"* | Creates a reusable script with the sequence of actions |
+
+Spend less time configuring, more time enjoying your smart home.
+
+---
+
+## 🧩 How It Works
+
+![You ask your AI app in plain words. The app picks the right tools, and HA-MCP runs them in Home Assistant. The result goes back to the app, which answers you.](https://raw.githubusercontent.com/homeassistant-ai/ha-mcp/master/docs/img/how-it-works.svg)
+
+You keep using the AI app you already know. HA-MCP gives it the tools to work with your Home Assistant. The two talk over **MCP** (Model Context Protocol), an open standard for connecting AI apps to other software, so any AI app that supports MCP will do.
+
+---
+
+## 🛟 Test It Safely First
+
+Not ready to let an AI near your own smart home? Try HA-MCP on a **throwaway Home Assistant** on your computer first. Copy this prompt into Claude Code, Codex or another coding agent, and it sets everything up for you:
+
+```text
+Set up a throwaway Home Assistant on this computer so I can try HA-MCP safely.
+Follow https://github.com/homeassistant-ai/ha-mcp/blob/master/docs/test-environment.md
+and use the Docker option. Ask me before you install anything, and do not
+connect to my real Home Assistant. When it runs, connect yourself to HA-MCP,
+give me the address and login of the test Home Assistant, suggest three things
+to try, and tell me how to stop it.
+```
+
+[Set it up yourself, or see the other ways →](docs/test-environment.md)
+
+---
+
 ## 🚀 Get Started
 
-The recommended way to run ha-mcp is the **HA-MCP integration**. It installs into Home Assistant through the built-in Marketplace, runs the full server **in-process**, and works on **every** Home Assistant installation type — Home Assistant OS, Supervised, Container, and Core — with full feature parity. It is the easiest setup in every case: setup asks for an administrator access token and how clients may connect.
+The recommended way to run HA-MCP is the **HA-MCP integration**. It runs the full server inside Home Assistant and works on **every** installation type: Home Assistant OS, Supervised, Container, and Core. You need **Home Assistant 2026.12.1 or newer** and an administrator account.
 
-**Add it to Home Assistant via the Marketplace (the preferred install):**
+1. **Install it.** [Open HA-MCP in the Marketplace](https://my.home-assistant.io/redirect/marketplace_repository/?owner=homeassistant-ai&repository=ha-mcp&category=integration), or go to **Settings → Marketplace** and search for **HA-MCP**. Select **Install**, then **restart Home Assistant**.
+2. **Create an access token.** Open your profile (your name at the bottom of the sidebar) → **Security** → **Long-lived access tokens** → **Create token**, and copy it.
+3. **Add the server.** Go to **Settings → Devices & Services → Add Integration**, search for **HA-MCP** and choose **HA-MCP Server**. Paste the token and choose how your AI app may connect. Both ways start disabled, so pick at least one:
+   - **Network access: Local network** for an app on a device in your home network.
+   - **Remote access through Home Assistant** for an app that connects over the internet, such as claude.ai or ChatGPT. Start with **Secret URL**, the simplest. This needs Nabu Casa or another way to reach your Home Assistant from outside.
+4. **Connect your AI app.** Copy the connect URL from the entry's **Configure** screen and treat it like a password. The [Setup Wizard](https://homeassistant-ai.github.io/ha-mcp/setup/) shows where to paste it in your app.
+5. **Try it.** Ask your assistant: *"Can you see my Home Assistant?"*
 
-[![Open HA-MCP in the Marketplace](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=homeassistant-ai&repository=ha-mcp&category=integration)
+<details>
+<summary><b>Installation details: safer account, connect URLs, versions, manual install</b></summary>
 
-**Quick start:**
+**A separate account is safer.** A token on your own account works from anywhere if it leaks, and the server's changes show under your name. Instead, you can create an account just for HA-MCP under **Settings → People → Add person** with **Allow login**, **Local access only** and **Administrator** on. In step 3, enter its user name and password instead of a token; HA-MCP creates its token. Never use your own login for this.
 
-> HA-MCP requires Home Assistant Core 2026.12.1 or newer. Of the versions that meet it, the current stable release is supported, and the next beta while one is out.
+**Supported versions.** Of the versions from 2026.12.1 on, the current stable release is supported, and the next beta while one is out. See [compatibility details](docs/in-process-server.md#requirements).
 
-1. Install the **HA-MCP integration** (requires **Home Assistant 2026.12.1 or newer**; see [compatibility details](docs/in-process-server.md#requirements)).
-   Open **Settings → Marketplace**, accept its first-run warning, and search for **HA-MCP**, then **Install**. HA-MCP is in the default catalog, so installing it and receiving its updates do not require connecting GitHub or adding a custom repository. The badge above also opens its catalog page.
-   Already installed from the earlier `homeassistant-ai/ha-mcp-integration` repository? It keeps receiving the same releases. Keep GitHub connected in the Marketplace for its background checks on that custom repository.
-   Older installed releases may still appear as **HA-MCP Custom Component**; searching for **HA-MCP** matches both names.
-2. **Restart Home Assistant.**
-3. Decide which administrator account the server acts as. Either create a long-lived access token on your own account (your profile → **Security** → **Long-lived access tokens** → **Create token**; it works from anywhere if it leaks, and the server's changes show under your name), or, safer, create an account just for HA-MCP under **Settings → People → Add person** with **Allow login**, **Local access only** and **Administrator** on. Never use your own login for the second option.
-4. Go to **Settings → Devices & Services → Add Integration**, search for **HA-MCP** and choose **HA-MCP Server**. Paste your token, or enter the user name and password of the account you made for HA-MCP (HA-MCP creates its token), pick how clients may connect — **Remote access through Home Assistant** (start with **Secret URL**, the simplest; **Home Assistant sign-in** adds a login) and/or **Network access: Local network** — then click **Submit**. Both start disabled, so a client on another device needs one of them.
-5. Copy the connect URL from the entry's **Configure** screen (**Settings → Devices & Services → “HA-MCP — Manage Home Assistant with AI” → HA-MCP Server → Configure**). A notification confirms the server started and points you there.
-6. Paste that URL into your AI client — done.
+**Marketplace.** Accept its first-run warning when you open it for the first time. HA-MCP is in the default catalog, so installing it and receiving its updates do not require connecting GitHub or adding a custom repository. Already installed from the earlier `homeassistant-ai/ha-mcp-integration` repository? It keeps receiving the same releases. Keep GitHub connected in the Marketplace for its background checks on that custom repository. Older installed releases may still appear as **HA-MCP Custom Component**; searching for **HA-MCP** matches both names.
+
+**Remote sign-in.** Under **Remote access through Home Assistant**, **Home Assistant sign-in** adds a login to the URL.
+
+**Configure screen.** You find it under **Settings → Devices & Services → “HA-MCP — Manage Home Assistant with AI” → HA-MCP Server → Configure**. A notification confirms the server started and points you there.
 
 **Connect URL.** The Configure screen gives you a Home Assistant webhook URL for remote clients — `https://<your-ha-domain>/api/webhook/<webhook-id>` through Nabu Casa or any reverse proxy already pointed at Home Assistant (locally, `http://<ha-host>:8123/api/webhook/<webhook-id>`). For clients on the same network, the server is also reachable directly at `http://<ha-ip>:9584/private_<random>`.
 
@@ -62,6 +110,8 @@ The recommended way to run ha-mcp is the **HA-MCP integration**. It installs int
 - **Manual install (no Marketplace):** copy `custom_components/ha_mcp_tools/` from this repository into your Home Assistant `config/custom_components/` directory, then restart and add the integration as above.
 
 The component's second entry type, the **File & YAML services entry** (**HA-MCP File & YAML Tools**), is only needed if you enable ha-mcp's opt-in file and YAML editing tools (feature flags, off by default) — skip it otherwise; you can add it later at any time. It works with any server type (in-process, app, Docker, or stdio).
+
+</details>
 
 [Full in-process server documentation →](docs/in-process-server.md) · [Setup Wizard for client-specific config →](https://homeassistant-ai.github.io/ha-mcp/setup/)
 
@@ -107,7 +157,7 @@ Running the server on the same machine as your AI client? Unless another machine
 <details>
 <summary><b>🌐 Remote access (Nabu Casa / Webhook Proxy app / OpenAI Tunnel)</b></summary>
 
-> **Using the HA-MCP custom component?** You do not need the **Webhook Proxy** — the component has its own built-in webhook for remote access (see the **Get Started** quick start at the top). The proxy is for the **app** (it can also front another external server via its `mcp_server_url` option). The **OpenAI Tunnel** below is different: it applies to **any** install method when Home Assistant isn't publicly reachable at all (no Nabu Casa or reverse proxy).
+> **Using the HA-MCP custom component?** You do not need the **Webhook Proxy** — the component has its own built-in webhook for remote access (see **Get Started** above). The proxy is for the **app** (it can also front another external server via its `mcp_server_url` option). The **OpenAI Tunnel** below is different: it applies to **any** install method when Home Assistant isn't publicly reachable at all (no Nabu Casa or reverse proxy).
 
 Already have **Nabu Casa** or another reverse proxy pointing at your Home Assistant? The Webhook Proxy app routes MCP traffic through your existing setup — no separate tunnel or port forwarding needed.
 
@@ -136,22 +186,6 @@ For other remote access methods (Cloudflare Tunnel, custom reverse proxy), see t
 </p>
 
 Having issues? Check the **[FAQ & Troubleshooting](https://homeassistant-ai.github.io/ha-mcp/faq/)**
-
----
-
-## 💬 What Can You Do With It?
-
-Just talk to Claude naturally. Here are some real examples:
-
-| You Say | What Happens |
-|---------|--------------|
-| *"Create an automation that turns on the porch light at sunset"* | Creates the automation with proper triggers and actions |
-| *"Add a weather card to my dashboard"* | Updates your Lovelace dashboard with the new card |
-| *"The motion sensor automation isn't working, debug it"* | Analyzes execution traces, identifies the issue, suggests fixes |
-| *"Make my morning routine automation also turn on the coffee maker"* | Reads the existing automation, adds the new action, updates it |
-| *"Create a script that sets movie mode: dim lights, close blinds, turn on TV"* | Creates a reusable script with the sequence of actions |
-
-Spend less time configuring, more time enjoying your smart home.
 
 ---
 
@@ -263,7 +297,7 @@ ha-mcp is a standalone server built for **configuring, building, and debugging**
 
 ## 🔌 Custom Component (ha_mcp_tools) — File & YAML Services
 
-The **HA-MCP integration** also powers a set of privileged tools that standard Home Assistant APIs can't provide: file system access and YAML config editing. (The same component runs the full server in-process — that's the recommended install in the **Get Started** section at the top.) Its **File & YAML services entry** (**HA-MCP File & YAML Tools**) enables the tools below.
+The **HA-MCP integration** also powers a set of privileged tools that standard Home Assistant APIs can't provide: file system access and YAML config editing. (The same component runs the full server in-process — that's the recommended install, see **Get Started** above.) Its **File & YAML services entry** (**HA-MCP File & YAML Tools**) enables the tools below.
 
 If an external server says the component is starting after a Home Assistant restart, try again within 60 seconds. If it reports a component of another version, update the integration in the Marketplace. See [component compatibility](docs/agents/custom-component.md#compatibility) for details.
 
@@ -295,7 +329,7 @@ Requires **Home Assistant 2026.12.1 or newer**; see [compatibility details](docs
 
 After installing, restart Home Assistant, then open **Settings** > **Devices & Services** > **Add Integration**, search for **HA-MCP**, and add the **HA-MCP File & YAML Tools** entry.
 
-To run the full ha-mcp server in-process through this same component, see the **Get Started** section at the top and the [full in-process server documentation →](docs/in-process-server.md).
+To run the full ha-mcp server in-process through this same component, see **Get Started** above and the [full in-process server documentation →](docs/in-process-server.md).
 
 ---
 
@@ -418,7 +452,7 @@ For comprehensive testing documentation, see **[tests/README.md](tests/README.md
 
 ## 🔒 Privacy
 
-Ha-mcp runs **locally** on your machine. Your smart home data stays on your network.
+HA-MCP runs on your own hardware. What your AI assistant reads through it, such as device names, states and automations, goes to your AI app. With a cloud assistant like Claude or ChatGPT, that data leaves your network and is subject to the provider's privacy policy.
 
 - **No telemetry today** — anonymous usage stats are a planned future feature (as of June 2026); when it lands it will follow your Home Assistant analytics/telemetry setting (which you can override), announced prominently in the release notes and the web Settings UI at least one month beforehand
 - **No personal data collection** — we never collect entity names, configs, or device data
