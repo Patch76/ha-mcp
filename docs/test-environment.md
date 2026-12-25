@@ -34,7 +34,8 @@ What the agent checks first, without changing anything:
    [dev environment on a fork](#dev-environment-on-your-github-fork);
    `gh auth status` shows whether the GitHub CLI is ready or needs a login.
 4. **Neither:** explain both options and let the user choose: install Docker, or
-   create a free GitHub account.
+   create a free GitHub account. For an app on the phone or the web, only the
+   GitHub account helps.
 
 Then check the other tools the chosen option lists.
 
