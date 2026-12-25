@@ -26,11 +26,14 @@ how to stop it.
 
 What the agent checks first, without changing anything:
 
-1. **Docker:** does `docker info` reach a running Docker? If so, use
+1. **Goal:** does the user want to test their own changes to HA-MCP, or use an
+   AI app on the phone or the web? Then go straight to step 3.
+2. **Docker:** does `docker info` reach a running Docker? If so, use
    [Docker on your computer](#docker-on-your-computer).
-2. **GitHub:** otherwise, does `gh auth status` show a logged-in account? If so,
-   use the [dev environment on a fork](#dev-environment-on-your-github-fork).
-3. **Neither:** explain both options and let the user choose: install Docker, or
+3. **GitHub:** ask whether the user has a GitHub account. If so, use the
+   [dev environment on a fork](#dev-environment-on-your-github-fork);
+   `gh auth status` shows whether the GitHub CLI is ready or needs a login.
+4. **Neither:** explain both options and let the user choose: install Docker, or
    create a free GitHub account.
 
 Then check the other tools the chosen option lists.
@@ -98,7 +101,7 @@ need a GitHub account, the
 [GitHub CLI](https://cli.github.com/) (`gh`) logged in to it, and `openssl`.
 
 1. Follow steps 1 to 4 of the [dev environment guide](dev-ha-env.md), with
-   `track_ref=master` to try HA-MCP as it is. You get two links: `HA:` is the
+   `track_ref=master` for the latest development version. You get two links: `HA:` is the
    test Home Assistant, `MCP:` is HA-MCP connected to it.
 2. Add the `MCP:` link to your AI app as an HTTP MCP server. It is reachable
    from the internet, so it also works for claude.ai and on your phone.
