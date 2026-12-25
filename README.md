@@ -61,17 +61,17 @@ You keep using the AI app you already know. HA-MCP gives it the tools to work wi
 
 ## 🛟 Test It Safely First
 
-Not ready to let an AI near your own smart home? Try HA-MCP on a **throwaway Home Assistant** first. Copy this prompt into Claude Code, Codex or another coding agent, and it sets everything up for you:
+Not ready to let an AI near your own smart home? Try HA-MCP on a **throwaway Home Assistant** first. Copy this prompt into Claude Code, Codex or another coding agent, and it checks what you already have and helps you set it up:
 
 ```text
-Set up a throwaway Home Assistant so I can try HA-MCP safely. Follow
+Help me try HA-MCP on a throwaway Home Assistant. Follow
 https://github.com/homeassistant-ai/ha-mcp/blob/master/docs/test-environment.md
-and pick the option that fits: Docker if it already works on this computer,
-otherwise the dev environment on a fork in my GitHub account. Ask me before you
-install anything or create the fork, and do not connect to my real Home
-Assistant. When it runs, connect yourself to HA-MCP, give me the address and
-login of the test Home Assistant, suggest three things to try, and tell me how
-to stop it.
+First check what I already have, as described there. Then tell me in plain
+words which option fits and what is missing, and ask me before you install
+anything, create an account or fork, or start it. Do not connect to my real
+Home Assistant. When it runs, connect yourself to HA-MCP, give me the address
+and login of the test Home Assistant, suggest three things to try, and tell me
+how to stop it.
 ```
 
 [Set it up yourself, or see the other ways →](docs/test-environment.md)

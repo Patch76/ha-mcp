@@ -14,15 +14,26 @@ touching your own smart home.
 Give this prompt to Claude Code, Codex or another coding agent:
 
 ```text
-Set up a throwaway Home Assistant so I can try HA-MCP safely. Follow
+Help me try HA-MCP on a throwaway Home Assistant. Follow
 https://github.com/homeassistant-ai/ha-mcp/blob/master/docs/test-environment.md
-and pick the option that fits: Docker if it already works on this computer,
-otherwise the dev environment on a fork in my GitHub account. Ask me before you
-install anything or create the fork, and do not connect to my real Home
-Assistant. When it runs, connect yourself to HA-MCP, give me the address and
-login of the test Home Assistant, suggest three things to try, and tell me how
-to stop it.
+First check what I already have, as described there. Then tell me in plain
+words which option fits and what is missing, and ask me before you install
+anything, create an account or fork, or start it. Do not connect to my real
+Home Assistant. When it runs, connect yourself to HA-MCP, give me the address
+and login of the test Home Assistant, suggest three things to try, and tell me
+how to stop it.
 ```
+
+What the agent checks first, without changing anything:
+
+1. **Docker:** does `docker info` reach a running Docker? If so, use
+   [Docker on your computer](#docker-on-your-computer).
+2. **GitHub:** otherwise, does `gh auth status` show a logged-in account? If so,
+   use the [dev environment on a fork](#dev-environment-on-your-github-fork).
+3. **Neither:** explain both options and let the user choose: install Docker, or
+   create a free GitHub account.
+
+Then check the other tools the chosen option lists.
 
 ## Docker on your computer
 
