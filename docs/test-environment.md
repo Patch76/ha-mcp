@@ -4,22 +4,24 @@ A test environment is a separate Home Assistant with demo devices and HA-MCP
 connected to it. You can let an AI build, change and break things there without
 touching your own smart home.
 
-| Your goal | Use |
+| Option | Fits when |
 |---|---|
-| Try HA-MCP | [Docker on your computer](#docker-on-your-computer) |
-| Change HA-MCP and test your changes, also without Docker | [GitHub Actions on your fork](dev-ha-env.md) |
+| [Docker on your computer](#docker-on-your-computer) | Docker already works on your computer |
+| [Dev environment on your GitHub fork](#dev-environment-on-your-github-fork) | You have no Docker, use an AI app on your phone or the web, or want to test your own changes to HA-MCP |
 
 ## Let your AI agent set it up
 
-Give this prompt to Claude Code, Codex or another coding agent on your computer:
+Give this prompt to Claude Code, Codex or another coding agent:
 
 ```text
-Set up a throwaway Home Assistant on this computer so I can try HA-MCP safely.
-Follow https://github.com/homeassistant-ai/ha-mcp/blob/master/docs/test-environment.md
-and use the Docker option. Ask me before you install anything, and do not
-connect to my real Home Assistant. When it runs, connect yourself to HA-MCP,
-give me the address and login of the test Home Assistant, suggest three things
-to try, and tell me how to stop it.
+Set up a throwaway Home Assistant so I can try HA-MCP safely. Follow
+https://github.com/homeassistant-ai/ha-mcp/blob/master/docs/test-environment.md
+and pick the option that fits: Docker if it already works on this computer,
+otherwise the dev environment on a fork in my GitHub account. Ask me before you
+install anything or create the fork, and do not connect to my real Home
+Assistant. When it runs, connect yourself to HA-MCP, give me the address and
+login of the test Home Assistant, suggest three things to try, and tell me how
+to stop it.
 ```
 
 ## Docker on your computer
@@ -77,3 +79,26 @@ Code with `claude mcp remove ha-mcp-test`.
 **Never enter real data, passwords or tokens there.** The login and token are
 public in this repository, and other devices on your network can reach the test
 Home Assistant while it runs.
+
+## Dev environment on your GitHub fork
+
+GitHub runs the test Home Assistant for you. To start it, you or your agent
+need a GitHub account, the
+[GitHub CLI](https://cli.github.com/) (`gh`) logged in to it, and `openssl`.
+
+1. Follow steps 1 to 4 of the [dev environment guide](dev-ha-env.md), with
+   `track_ref=master` to try HA-MCP as it is. You get two links: `HA:` is the
+   test Home Assistant, `MCP:` is HA-MCP connected to it.
+2. Add the `MCP:` link to your AI app as an HTTP MCP server. It is reachable
+   from the internet, so it also works for claude.ai and on your phone.
+3. Open the `HA:` link to watch. Login and language are the same as in the
+   Docker option.
+
+Cancel the run on your fork's **Actions** tab when you are done. It ends by
+itself after about 5.5 hours, and the Home Assistant is gone with it.
+Use it to test HA-MCP, not as a permanent playground: GitHub's
+[terms](https://docs.github.com/en/site-policy/github-terms/github-terms-for-additional-products-and-features#actions)
+allow its runners only for work on the project in the repository.
+
+The same warning applies: never enter real data, passwords or tokens there.
+Anyone who has the links can log in.
