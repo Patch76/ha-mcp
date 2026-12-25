@@ -6,8 +6,8 @@ touching your own smart home.
 
 | Option | Fits when |
 |---|---|
-| [Docker on your computer](#docker-on-your-computer) | Docker already works on your computer |
-| [Dev environment on your GitHub fork](#dev-environment-on-your-github-fork) | You have no Docker, use an AI app on your phone or the web, or want to test your own changes to HA-MCP |
+| [Docker on your computer](#docker-on-your-computer) | Docker already works on your computer. No GitHub account needed |
+| [Dev environment on your GitHub fork](#dev-environment-on-your-github-fork) | You have a GitHub account (free) and no Docker, use an AI app on your phone or the web, or want to test your own changes to HA-MCP |
 
 ## Let your AI agent set it up
 
