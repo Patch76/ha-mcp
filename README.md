@@ -79,7 +79,7 @@ Start with this button, then follow the three steps:
 2. **Add HA-MCP Server and follow the prompts.** Go to **Settings → Devices & Services → Add Integration**, search for **HA-MCP** and choose **HA-MCP Server**. The form first asks for an access token, a kind of password for programs, and explains how to create one. It also asks how your AI app may connect. Both ways start disabled, so pick at least one:
    - **Network access: Local network** for an app on a device in your home network.
    - **Remote access through Home Assistant** for an app that connects over the internet, such as claude.ai or ChatGPT. **Secret URL** is the simplest choice. This needs Nabu Casa (a paid subscription) or another way to reach your Home Assistant from outside.
-3. **Connect your AI app.** Copy the connect URL from the entry's **Configure** screen and treat it like a password. For an app at home, take the one marked **(direct access)**. For remote access, take the `https://` one with the address you use away from home. With your own domain instead of Nabu Casa, first enter it there under **External URL**, save, and open the screen again. The [Setup Wizard](https://homeassistant-ai.github.io/ha-mcp/setup/?method=ha-component) shows where to paste it. Then ask your assistant: *"Can you see my Home Assistant?"*
+3. **Connect your AI app.** Copy the connect URL from the entry's **Configure** screen and treat it like a password. For an app at home, take the one marked **(direct access)**; it needs **Network access: Local network** from step 2. For remote access, take the `https://` one with the address you use away from home. With your own domain instead of Nabu Casa, first enter it there under **External URL**, save, and open the screen again. The [Setup Wizard](https://homeassistant-ai.github.io/ha-mcp/setup/?method=ha-component) shows where to paste it. Then ask your assistant: *"Can you see my Home Assistant?"*
 
 Prefer to be guided? The **Setup Wizard** shows these steps for your AI app: Claude, ChatGPT, Gemini CLI, Open WebUI, VS Code, Cursor and more.
 
@@ -175,7 +175,7 @@ Running the server on the same machine as your AI client? Unless another machine
 <details>
 <summary><b>🌐 Remote access (Nabu Casa / Webhook Proxy app / OpenAI Tunnel)</b></summary>
 
-> **Using the HA-MCP custom component?** You do not need the **Webhook Proxy** — the component has its own built-in webhook for remote access (see **Get Started** above). The proxy is for the **app** (it can also front another external server via its `mcp_server_url` option). The **OpenAI Tunnel** below is different: it applies to **any** install method when Home Assistant isn't publicly reachable at all (no Nabu Casa or reverse proxy).
+> **Using the HA-MCP Server entry of the integration?** You do not need the **Webhook Proxy** — that entry has its own built-in webhook for remote access (see **Get Started** above). The proxy is for the **app** (it can also front another external server via its `mcp_server_url` option). The **OpenAI Tunnel** below is different: it applies to **any** install method when Home Assistant isn't publicly reachable at all (no Nabu Casa or reverse proxy).
 
 Already have **Nabu Casa** or another reverse proxy pointing at your Home Assistant? The Webhook Proxy app routes MCP traffic through your existing setup — no separate tunnel or port forwarding needed.
 

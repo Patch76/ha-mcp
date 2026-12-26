@@ -77,4 +77,4 @@ For privacy-related questions or concerns:
 | Personal data collected | None |
 | Bug reports | User-approved only |
 | Where ha-mcp runs | On your own hardware |
-| Third-party data sharing | None by the ha-mcp project; your AI assistant's provider receives what the assistant reads |
+| Third-party data sharing | None by the ha-mcp project; if you use a cloud assistant, its provider receives what the assistant reads |

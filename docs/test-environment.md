@@ -32,7 +32,7 @@ The agent first checks what you already have, without changing anything:
 1. **Real home:** if the agent already has tools for a Home Assistant, it says so
    and asks the user to turn that connection off first.
 2. **Goal:** ask: does the user want to test their own changes to HA-MCP, or use an
-   AI app on the phone or the web? Then go straight to step 4.
+   AI app on the phone or the web? If either is a yes, go straight to step 4.
 3. **Docker:** does `docker info` reach a running Docker on the user's computer?
    If the agent runs somewhere else, ask the user. If so, use
    [Docker on your computer](#docker-on-your-computer).
@@ -101,6 +101,10 @@ Things to ask your AI:
 - *"Build me a dashboard for the living room."*
 - *"Which automations do I have, and does any of them have a problem?"*
 
+This setup runs without the HA-MCP integration, so HA-MCP can do less here. For
+example, it cannot search the catalog of integrations. The dev environment below
+includes it.
+
 To stop, press Ctrl+C in both terminals. Every start begins with a fresh copy,
 so your changes are gone. Then remove the server from your AI app, in Claude
 Code with `claude mcp remove ha-mcp-test`.
@@ -119,7 +123,8 @@ need a GitHub account, the
    `gh repo fork homeassistant-ai/ha-mcp --clone=false`. Already have a fork?
    Bring its `master` up to date with `gh repo sync <you>/ha-mcp`.
 2. Follow steps 1 to 4 of the [dev environment guide](dev-ha-env.md), with
-   `track_ref=master` for the latest development version. You get two links:
+   `track_ref=master` for the latest development version, or with the name of your
+   own branch to test your changes. You get two links:
    `HA:` is the test Home Assistant, `MCP:` is HA-MCP connected to it.
 3. Add the `MCP:` link to your AI app as an HTTP MCP server. It is reachable
    from the internet, so it also works for claude.ai and on your phone. In Claude

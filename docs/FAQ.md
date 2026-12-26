@@ -639,7 +639,7 @@ Install the component there too. Without it, HA-MCP can do much less. New featur
 
 When the server runs as the HA-MCP app, `ha_manage_app` reaches another app's web UI through Ingress only with the component: Supervisor opens Ingress sessions for Home Assistant, not for apps. Without it, the call returns the installation hint; an app's own exposed port (`port`) still works.
 
-A server that runs outside Home Assistant (the app, Docker or pip) needs the component of its own release for the tools that use it. After a server update, update HA-MCP in the Marketplace and restart Home Assistant; until then those tools return an error that says so. If the error says the component is still starting after a restart, try again within 60 seconds. The in-process server always runs the release its component ships with. See [component compatibility](agents/custom-component.md#compatibility) for details.
+A server that runs outside Home Assistant (the app, Docker or pip) needs the component of its own release for the tools that use it. After a server update, update HA-MCP in the Marketplace, or for a manual install copy the complete `custom_components/ha_mcp_tools/` directory of the same release again. Then restart Home Assistant; until then those tools return an error that says so. If the error says the component is still starting after a restart, try again within 60 seconds. The in-process server always runs the release its component ships with. See [component compatibility](agents/custom-component.md#compatibility) for details.
 
 ### Do I also need to enable feature flags?
 
