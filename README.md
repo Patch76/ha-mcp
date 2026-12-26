@@ -59,41 +59,15 @@ You keep using the AI app you already know. HA-MCP gives it the tools to work wi
 
 ---
 
-## 🧪 Try HA-MCP in a Test Environment
-
-Want to look around before you install it? Your AI coding agent can set up a separate Home Assistant with demo devices.
-
-<details>
-<summary><b>Show the prompt for Claude Code, Codex or another coding agent</b></summary>
-
-It checks what you already have, tells you what is missing, and asks before it installs anything.
-
-```text
-Help me try HA-MCP on a throwaway Home Assistant. Follow
-https://github.com/homeassistant-ai/ha-mcp/blob/master/docs/test-environment.md
-First check what I already have, as described there. Then tell me in plain
-words which option fits and what is missing, and ask me before you install
-anything, create an account or fork, or start it. Do not connect to my real
-Home Assistant. When it runs, connect yourself to HA-MCP, give me the address
-and login of the test Home Assistant, suggest three things to try, and tell me
-how to stop it.
-```
-
-</details>
-
-[Set it up yourself with Docker or on GitHub →](docs/test-environment.md)
-
----
-
 ## 🚀 Get Started
 
-The **HA-MCP integration** runs the full server inside Home Assistant, on every installation type. You need **Home Assistant 2026.12.1 or newer** and an **administrator account**.
+The **HA-MCP integration** runs the full server inside Home Assistant, on every installation type. You need **Home Assistant 2026.12.1 or newer** and an **administrator account**. Rather not start with your own home? [Try it in a test environment](docs/test-environment.md) first.
 
 1. **Install and restart.** [Open HA-MCP in the Marketplace](https://my.home-assistant.io/redirect/marketplace_repository/?owner=homeassistant-ai&repository=ha-mcp&category=integration), select **Install**, then restart Home Assistant. Already reading this in the Marketplace? Select **Install** right there.
-2. **Add HA-MCP Server and follow the prompts.** Go to **Settings → Devices & Services → Add Integration**, search for **HA-MCP** and choose **HA-MCP Server**. The form explains how to give HA-MCP access. It also asks how your AI app may connect. Both ways start disabled, so pick at least one:
+2. **Add HA-MCP Server and follow the prompts.** Go to **Settings → Devices & Services → Add Integration**, search for **HA-MCP** and choose **HA-MCP Server**. The form first asks for an access token, a kind of password for programs, and explains how to create one. It also asks how your AI app may connect. Both ways start disabled, so pick at least one:
    - **Network access: Local network** for an app on a device in your home network.
-   - **Remote access through Home Assistant** for an app that connects over the internet, such as claude.ai or ChatGPT. **Secret URL** is the simplest choice. This needs Nabu Casa or another way to reach your Home Assistant from outside.
-3. **Connect your AI app.** Copy the connect URL from the entry's **Configure** screen and treat it like a password. The [Setup Wizard](https://homeassistant-ai.github.io/ha-mcp/setup/?method=ha-component) shows where to paste it. Then ask your assistant: *"Can you see my Home Assistant?"*
+   - **Remote access through Home Assistant** for an app that connects over the internet, such as claude.ai or ChatGPT. **Secret URL** is the simplest choice. This needs Nabu Casa (a paid subscription) or another way to reach your Home Assistant from outside.
+3. **Connect your AI app.** Copy the connect URL from the entry's **Configure** screen and treat it like a password. For an app at home, take the one marked **(direct access)**. For remote access, take the `https://` one with the address you use away from home. The [Setup Wizard](https://homeassistant-ai.github.io/ha-mcp/setup/?method=ha-component) shows where to paste it. Then ask your assistant: *"Can you see my Home Assistant?"*
 
 <details>
 <summary><b>Installation details: safer account, connect URLs, versions, manual install</b></summary>
@@ -205,6 +179,28 @@ For other remote access methods (Cloudflare Tunnel, custom reverse proxy), see t
 </p>
 
 Having issues? Check the **[FAQ & Troubleshooting](https://homeassistant-ai.github.io/ha-mcp/faq/)**
+
+---
+
+## 🧪 Try HA-MCP in a Test Environment
+
+Rather not start with your own home? An AI coding agent can set up a separate Home Assistant with demo devices for you. You need a coding agent such as Claude Code or Codex, plus Docker or a free GitHub account.
+
+<details>
+<summary><b>Show the prompt for Claude Code, Codex or another coding agent</b></summary>
+
+It checks what you already have, tells you what is missing, and asks before it installs anything.
+
+```text
+Help me try HA-MCP on a throwaway Home Assistant. Follow
+https://github.com/homeassistant-ai/ha-mcp/blob/master/docs/test-environment.md
+Ask me before you install anything, create an account or fork, or start it.
+Do not connect to my real Home Assistant.
+```
+
+</details>
+
+[Set it up yourself with Docker or on GitHub →](docs/test-environment.md)
 
 ---
 

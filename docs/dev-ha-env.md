@@ -65,8 +65,10 @@ Run it **from your fork only**. The job refuses to run in
      -f platform=docker -f server=embedded \
      -f public_key="$(openssl pkey -in devenv-key.pem -pubout | openssl base64 -A)"
    ```
-4. Once the run reaches "Keep running", download and decrypt the URLs:
+4. Once the run reaches "Keep running", download and decrypt the URLs. The first
+   command shows the run ID:
    ```bash
+   gh run list -R <you>/ha-mcp --workflow dev-ha-env.yml --limit 1
    gh run download <run-id> -R <you>/ha-mcp -n dev-ha-env-urls
    openssl pkeyutl -decrypt -inkey devenv-key.pem -pkeyopt rsa_padding_mode:oaep -in dev-ha-env-urls.enc -out dev-ha-env-urls.txt
    cat dev-ha-env-urls.txt

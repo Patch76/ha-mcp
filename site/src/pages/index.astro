@@ -2,17 +2,14 @@
 import Layout from '../layouts/Layout.astro';
 import Nav from '../components/Nav.astro';
 import PlatformIcon from '../components/PlatformIcon.astro';
+import hacs from '../../../hacs.json';
 
 const base = import.meta.env.BASE_URL;
 
 const testPrompt = `Help me try HA-MCP on a throwaway Home Assistant. Follow
 https://github.com/homeassistant-ai/ha-mcp/blob/master/docs/test-environment.md
-First check what I already have, as described there. Then tell me in plain
-words which option fits and what is missing, and ask me before you install
-anything, create an account or fork, or start it. Do not connect to my real
-Home Assistant. When it runs, connect yourself to HA-MCP, give me the address
-and login of the test Home Assistant, suggest three things to try, and tell me
-how to stop it.`;
+Ask me before you install anything, create an account or fork, or start it.
+Do not connect to my real Home Assistant.`;
 
 const withBase = (path: string) => {
   const cleanPath = path.startsWith('/') ? path : `/${path}`;
@@ -38,7 +35,7 @@ const withBase = (path: string) => {
         ChatGPT or another assistant builds, changes and troubleshoots your smart home for you.
       </p>
       <div class="flex flex-wrap items-center justify-center gap-4 fade-up fade-up-delay-1">
-        <a href={withBase('/setup')} class="px-7 py-3 bg-brand hover:bg-brand-light text-surface-0 font-semibold rounded-xl transition-colors brand-glow">
+        <a href={withBase('/setup/?method=ha-component')} class="px-7 py-3 bg-brand hover:bg-brand-light text-surface-0 font-semibold rounded-xl transition-colors brand-glow">
           Open Setup Wizard
         </a>
         <a href="https://my.home-assistant.io/redirect/marketplace_repository/?owner=homeassistant-ai&repository=ha-mcp&category=integration" target="_blank" rel="noopener noreferrer" class="flex items-center" title="Install the HA-MCP custom component via the Marketplace — preferred install">
@@ -103,24 +100,11 @@ const withBase = (path: string) => {
       </ol>
     </section>
 
-    <!-- Test environment -->
-    <section class="mb-24">
-      <div class="text-center mb-6">
-        <h2 class="font-display text-3xl md:text-4xl font-bold text-white mb-3 tracking-tight">Try HA-MCP in a Test Environment</h2>
-        <p class="text-[var(--text-secondary)] max-w-2xl mx-auto">Want to look around before you install it? Your AI coding agent can set up a separate Home Assistant with demo devices.</p>
-      </div>
-      <details class="glass-card rounded-xl p-5 max-w-3xl mx-auto">
-        <summary class="text-white font-medium cursor-pointer">Show the prompt for Claude Code, Codex or another coding agent</summary>
-        <pre class="code-block mt-4 !pr-14 whitespace-pre-wrap"><code>{testPrompt}</code></pre>
-      </details>
-      <p class="text-center text-sm mt-4"><a href="https://github.com/homeassistant-ai/ha-mcp/blob/master/docs/test-environment.md" target="_blank" rel="noopener noreferrer" class="text-brand underline">Set it up yourself with Docker or on GitHub</a></p>
-    </section>
-
     <!-- Quick Start -->
     <section class="mb-24 fade-up">
       <div class="text-center mb-10">
         <h2 class="font-display text-3xl md:text-4xl font-bold text-white mb-3 tracking-tight">Quick Start</h2>
-        <p class="text-[var(--text-secondary)]">No paid subscription required.</p>
+        <p class="text-[var(--text-secondary)]">HA-MCP is free and open source. Your AI app and remote access may need their own subscription.</p>
       </div>
 
       <!-- Recommended path: HA Custom Component (in-process server) -->
@@ -137,14 +121,14 @@ const withBase = (path: string) => {
                   <h3 class="font-display font-semibold text-white text-lg">HA Custom Component</h3>
                   <span class="px-2 py-0.5 text-xs rounded-full bg-brand/[0.12] text-brand font-medium">Recommended &mdash; every Home Assistant installation type</span>
                 </div>
-                <p class="text-[var(--text-secondary)] text-sm leading-relaxed">Runs the full ha-mcp server inside Home Assistant (Home Assistant OS, Supervised, Container or Core), with full feature parity. Requires Home Assistant 2026.12.1 or newer and an administrator account. Reachable on your local network, or remotely through a built-in Home Assistant webhook via Nabu Casa or your reverse proxy. Works with Claude Desktop, Claude.ai, ChatGPT and any other MCP client.</p>
+                <p class="text-[var(--text-secondary)] text-sm leading-relaxed">Runs the full ha-mcp server inside Home Assistant (Home Assistant OS, Supervised, Container or Core), with full feature parity. Requires Home Assistant {hacs.homeassistant} or newer and an administrator account. Reachable on your local network, or remotely through a built-in Home Assistant webhook via Nabu Casa or your reverse proxy. Works with Claude Desktop, Claude.ai, ChatGPT and any other MCP client.</p>
               </div>
             </div>
             <div class="grid md:grid-cols-[1fr_auto] gap-6 md:items-center">
               <ol class="text-[var(--text-secondary)] space-y-2 text-sm">
                 <li class="flex gap-2"><span class="text-[var(--text-muted)] tabular-nums">1.</span> <span><strong class="text-white/70">Install and restart.</strong> Install HA-MCP from the Marketplace, then restart Home Assistant.</span></li>
-                <li class="flex gap-2"><span class="text-[var(--text-muted)] tabular-nums">2.</span> <span><strong class="text-white/70">Add HA-MCP Server and follow the prompts.</strong> Go to Settings &rarr; Devices &amp; Services &rarr; Add Integration and search for HA-MCP. Choose local network or remote access, or both, so your AI app can connect.</span></li>
-                <li class="flex gap-2"><span class="text-[var(--text-muted)] tabular-nums">3.</span> <span><strong class="text-white/70">Connect your AI app.</strong> Copy the URL from the entry's Configure screen into your app, then ask: <em>"Can you see my Home Assistant?"</em></span></li>
+                <li class="flex gap-2"><span class="text-[var(--text-muted)] tabular-nums">2.</span> <span><strong class="text-white/70">Add HA-MCP Server and follow the prompts.</strong> Go to Settings &rarr; Devices &amp; Services &rarr; Add Integration and search for HA-MCP. The form first asks for an access token, a kind of password for programs, and explains how to create one. Choose local network or remote access, or both, so your AI app can connect.</span></li>
+                <li class="flex gap-2"><span class="text-[var(--text-muted)] tabular-nums">3.</span> <span><strong class="text-white/70">Connect your AI app.</strong> Copy the URL from the entry's Configure screen into your app: the one marked (direct access) at home, the https:// one with your outside address for remote access. Then ask: <em>"Can you see my Home Assistant?"</em></span></li>
               </ol>
               <div class="flex flex-col sm:flex-row md:flex-col gap-3 md:w-56 flex-shrink-0">
                 <a href="https://my.home-assistant.io/redirect/marketplace_repository/?owner=homeassistant-ai&repository=ha-mcp&category=integration" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 bg-brand hover:bg-brand-light text-surface-0 font-semibold rounded-xl transition-colors text-center text-sm">Install via the Marketplace</a>
@@ -158,6 +142,19 @@ const withBase = (path: string) => {
       </div>
 
       <p class="text-center text-sm">Already using Local stdio? <a href={withBase('/setup/#migrate-local-stdio')} class="text-brand underline">Migrate your settings</a>.</p>
+    </section>
+
+    <!-- Test environment -->
+    <section class="mb-24">
+      <div class="text-center mb-6">
+        <h2 class="font-display text-3xl md:text-4xl font-bold text-white mb-3 tracking-tight">Try HA-MCP in a Test Environment</h2>
+        <p class="text-[var(--text-secondary)] max-w-2xl mx-auto">Rather not start with your own home? An AI coding agent can set up a separate Home Assistant with demo devices for you. You need a coding agent such as Claude Code or Codex, plus Docker or a free GitHub account.</p>
+      </div>
+      <details class="glass-card rounded-xl p-5 max-w-3xl mx-auto">
+        <summary class="text-white font-medium cursor-pointer">Show the prompt for Claude Code, Codex or another coding agent</summary>
+        <pre class="code-block mt-4 !pr-14 whitespace-pre-wrap"><code>{testPrompt}</code></pre>
+      </details>
+      <p class="text-center text-sm mt-4"><a href="https://github.com/homeassistant-ai/ha-mcp/blob/master/docs/test-environment.md" target="_blank" rel="noopener noreferrer" class="text-brand underline">Set it up yourself with Docker or on GitHub</a></p>
     </section>
 
     <!-- Features -->
