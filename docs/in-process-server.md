@@ -88,7 +88,8 @@ Searching for **HA-MCP** finds either name.
    without the Marketplace, download `ha_mcp_tools.zip` from the
    [latest release](https://github.com/homeassistant-ai/ha-mcp/releases/latest) and
    extract it into `config/custom_components/ha_mcp_tools/`. Don't copy the folder
-   from this repository: files it needs are only in the ZIP. Restart Home Assistant.
+   from this repository: files it needs are only in the ZIP. The file
+   `manifest.json` must end up directly in `ha_mcp_tools`. Restart Home Assistant.
 2. **Add the in-process server entry.** Go to **Settings → Devices & Services →
    Add Integration**, search for **HA-MCP**, and choose **HA-MCP Server** on
    the menu that appears. The server acts with an
@@ -503,10 +504,11 @@ different **Server port**), then reload the entry (save the options, or use
 
 **The bundled server cannot be imported.** Open **Settings → System → Repairs**
 to see the import error. Redownload the installed HA-MCP version from the
-Marketplace, then restart Home Assistant.
+Marketplace, or for a manual install replace the component directory with the
+contents of that release's `ha_mcp_tools.zip`. Then restart Home Assistant.
 
 **Nothing happens after updating the component.** Home Assistant loads custom
-integration code at startup. After the Marketplace or a manual copy delivers a
+integration code at startup. After the Marketplace or a manual update delivers a
 new version, **restart Home Assistant** for the update to take effect.
 
 **Claude Code cannot sign in with `ha_auth` over `http://`.** Claude Code

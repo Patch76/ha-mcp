@@ -631,7 +631,7 @@ The allowed directories are not listed here. They differ between read and write,
 
 After installing, restart Home Assistant. Then open **Settings** > **Devices & Services** > **Add Integration** and search for **HA-MCP**, then pick the entry type: **HA-MCP Server** (the in-process server, the recommended install) or **HA-MCP File & YAML Tools** (the file/YAML services described above).
 
-**Manual install:** Download `ha_mcp_tools.zip` from the [latest release](https://github.com/homeassistant-ai/ha-mcp/releases/latest) and extract it into `custom_components/ha_mcp_tools/` in your HA config directory. Don't copy the folder from the repository: files it needs are only in the ZIP. Restart Home Assistant, then add the integration as described above.
+**Manual install:** Download `ha_mcp_tools.zip` from the [latest release](https://github.com/homeassistant-ai/ha-mcp/releases/latest) and extract it into `custom_components/ha_mcp_tools/` in your HA config directory. Don't copy the folder from the repository: files it needs are only in the ZIP. The file `manifest.json` must end up directly in `ha_mcp_tools`. Restart Home Assistant, then add the integration as described above.
 
 ### Using it next to the app, Docker or another server
 
