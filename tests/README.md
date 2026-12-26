@@ -60,7 +60,7 @@ Replace `branchname` with the branch you want to exercise (for example,
 `feature/manual-test-instructions`). If you are working from a fork, swap
 `homeassistant-ai` with your GitHub username to target your repository in both
 commands. When using these commands, adapt the corresponding `uvx` setup in
-[README.md → Other install methods](../README.md#other-install-methods)
+[README.md → Other installation methods](../README.md#other-installation-methods)
 so your environment variables and client configuration match the guidance in the
 main installation instructions. This ensures your manual testing matches the
 code under review.

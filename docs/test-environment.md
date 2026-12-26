@@ -1,4 +1,4 @@
-# Try HA-MCP on a throwaway Home Assistant
+# Try HA-MCP in a test environment
 
 A test environment is a separate Home Assistant with demo devices and HA-MCP
 connected to it. You can let an AI build, change and break things there without

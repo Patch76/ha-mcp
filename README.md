@@ -24,7 +24,7 @@
   </p>
 
   <p align="center">
-    <a href="https://homeassistant-ai.github.io/ha-mcp/setup/"><img src="https://img.shields.io/badge/Open_Setup_Wizard-4A90D9?style=for-the-badge" alt="Open Setup Wizard" height="40"></a>
+    <a href="https://homeassistant-ai.github.io/ha-mcp/setup/?method=ha-component"><img src="https://img.shields.io/badge/Open_Setup_Wizard-4A90D9?style=for-the-badge" alt="Open Setup Wizard" height="40"></a>
     <a href="https://my.home-assistant.io/redirect/marketplace_repository/?owner=homeassistant-ai&amp;repository=ha-mcp&amp;category=integration"><img src="https://my.home-assistant.io/badges/marketplace_repository.svg" alt="Open HA-MCP in the Home Assistant Marketplace" height="40"></a>
   </p>
 </div>
@@ -53,15 +53,20 @@ Spend less time configuring, more time enjoying your smart home.
 
 ## 🧩 How It Works
 
-![You ask your AI app in plain words. The app picks the right tools, and HA-MCP runs them in Home Assistant. The result goes back to the app, which answers you.](https://raw.githubusercontent.com/homeassistant-ai/ha-mcp/master/docs/img/how-it-works.svg)
+![You ask for a phone alert when a leak sensor goes offline. Your AI app uses HA-MCP to create an automation. Home Assistant sends the alert even after you close the chat.](https://raw.githubusercontent.com/homeassistant-ai/ha-mcp/master/docs/img/how-it-works.svg)
 
 You keep using the AI app you already know. HA-MCP gives it the tools to work with your Home Assistant. The two talk over **MCP** (Model Context Protocol), an open standard for connecting AI apps to other software, so any AI app that supports MCP will do.
 
 ---
 
-## 🛟 Test It Safely First
+## 🧪 Try HA-MCP in a Test Environment
 
-Not ready to let an AI near your own smart home? Try HA-MCP on a **throwaway Home Assistant** first. Copy this prompt into Claude Code, Codex or another coding agent, and it checks what you already have and helps you set it up:
+Want to look around before you install it? Your AI coding agent can set up a separate Home Assistant with demo devices.
+
+<details>
+<summary><b>Show the prompt for Claude Code, Codex or another coding agent</b></summary>
+
+It checks what you already have, tells you what is missing, and asks before it installs anything.
 
 ```text
 Help me try HA-MCP on a throwaway Home Assistant. Follow
@@ -74,26 +79,26 @@ and login of the test Home Assistant, suggest three things to try, and tell me
 how to stop it.
 ```
 
+</details>
+
 [Set it up yourself, or see the other ways →](docs/test-environment.md)
 
 ---
 
 ## 🚀 Get Started
 
-The recommended way to run HA-MCP is the **HA-MCP integration**. It runs the full server inside Home Assistant and works on **every** installation type: Home Assistant OS, Supervised, Container, and Core. You need **Home Assistant 2026.12.1 or newer** and an administrator account.
+The **HA-MCP integration** runs the full server inside Home Assistant, on every installation type. You need **Home Assistant 2026.12.1 or newer** and an **administrator account**.
 
-1. **Install it.** [Open HA-MCP in the Marketplace](https://my.home-assistant.io/redirect/marketplace_repository/?owner=homeassistant-ai&repository=ha-mcp&category=integration), or go to **Settings → Marketplace** and search for **HA-MCP**. Select **Install**, then **restart Home Assistant**.
-2. **Create an access token.** Open your profile (your name at the bottom of the sidebar) → **Security** → **Long-lived access tokens** → **Create token**, and copy it.
-3. **Add the server.** Go to **Settings → Devices & Services → Add Integration**, search for **HA-MCP** and choose **HA-MCP Server**. Paste the token and choose how your AI app may connect. Both ways start disabled, so pick at least one:
+1. **Install and restart.** [Open HA-MCP in the Marketplace](https://my.home-assistant.io/redirect/marketplace_repository/?owner=homeassistant-ai&repository=ha-mcp&category=integration), select **Install**, then restart Home Assistant. Already reading this in the Marketplace? Select **Install** right there.
+2. **Add HA-MCP Server and follow the prompts.** Go to **Settings → Devices & Services → Add Integration**, search for **HA-MCP** and choose **HA-MCP Server**. The form explains how to give HA-MCP access. It also asks how your AI app may connect. Both ways start disabled, so pick at least one:
    - **Network access: Local network** for an app on a device in your home network.
-   - **Remote access through Home Assistant** for an app that connects over the internet, such as claude.ai or ChatGPT. Start with **Secret URL**, the simplest. This needs Nabu Casa or another way to reach your Home Assistant from outside.
-4. **Connect your AI app.** Copy the connect URL from the entry's **Configure** screen and treat it like a password. The [Setup Wizard](https://homeassistant-ai.github.io/ha-mcp/setup/) shows where to paste it in your app.
-5. **Try it.** Ask your assistant: *"Can you see my Home Assistant?"*
+   - **Remote access through Home Assistant** for an app that connects over the internet, such as claude.ai or ChatGPT. **Secret URL** is the simplest choice. This needs Nabu Casa or another way to reach your Home Assistant from outside.
+3. **Connect your AI app.** Copy the connect URL from the entry's **Configure** screen and treat it like a password. The [Setup Wizard](https://homeassistant-ai.github.io/ha-mcp/setup/?method=ha-component) shows where to paste it. Then ask your assistant: *"Can you see my Home Assistant?"*
 
 <details>
 <summary><b>Installation details: safer account, connect URLs, versions, manual install</b></summary>
 
-**A separate account is safer.** A token on your own account works from anywhere if it leaks, and the server's changes show under your name. Instead, you can create an account just for HA-MCP under **Settings → People → Add person** with **Allow login**, **Local access only** and **Administrator** on. In step 3, enter its user name and password instead of a token; HA-MCP creates its token. Never use your own login for this.
+**A separate account is safer.** A token on your own account works from anywhere if it leaks, and the server's changes show under your name. Instead, you can create an account just for HA-MCP under **Settings → People → Add person** with **Allow login**, **Local access only** and **Administrator** on. In step 2, enter its user name and password instead of a token; HA-MCP creates its token. Never use your own login for this.
 
 **Supported versions.** Of the versions from 2026.12.1 on, the current stable release is supported, and the next beta while one is out. See [compatibility details](docs/in-process-server.md#requirements).
 
@@ -117,7 +122,21 @@ The component's second entry type, the **File & YAML services entry** (**HA-MCP 
 
 [Full in-process server documentation →](docs/in-process-server.md) · [Setup Wizard for client-specific config →](https://homeassistant-ai.github.io/ha-mcp/setup/)
 
-### 🏠 Home Assistant app (add-on)
+<details>
+<summary><b>Supported setups: one server, several clients, simultaneous edits</b></summary>
+
+- **One server per Home Assistant.** The component's in-process server entry, the app, and the Docker and PyPI HTTP servers are independent ways to run the same server. Running two against one instance is not supported; the component's File & YAML Tools entry next to an external server is fine. Keeping two entries for the same server in one client (for example a local `uvx --python 3.14 ha-mcp@latest` entry alongside an app or component URL) is a known cause of connection hangs.
+- **No per-client Home Assistant access.** ha-mcp has no accounts of its own: clients that share one server share its Home Assistant access, even when a remote-access sign-in decides who may connect. [OAuth mode](docs/OAUTH.md) (`ha-mcp-oauth`) lets each user enter their own Home Assistant token instead; it runs on the standalone Docker/PyPI server only and is an advanced beta feature, not recommended for regular use.
+- **Concurrent writes.** Several clients writing at once, and parallel calls to the same write tool, are not officially supported, even where the server allows them. `ha_tool_concurrency` (`HA_TOOL_CONCURRENCY`) caps Home Assistant tool calls across the whole server; it cannot tell clients apart and does not make simultaneous edits safe.
+
+</details>
+
+### Other installation methods
+
+Using the integration? Skip this section. Run only one HA-MCP server per Home Assistant.
+
+<details>
+<summary><b>🏠 Home Assistant app (add-on)</b></summary>
 
 Prefer to run ha-mcp as a Home Assistant **app (add-on)**? On **Home Assistant OS** and **Supervised** installs it is a close second — no access token to manage, and it works with Claude Desktop, Claude.ai, ChatGPT, and any other MCP client on your local network or configured for remote access.
 
@@ -133,15 +152,12 @@ Prefer to run ha-mcp as a Home Assistant **app (add-on)**? On **Home Assistant O
 
 [Full app documentation →](homeassistant-addon/DOCS.md)
 
-> ⚠️ **Supported setups**
->
-> - **One server per Home Assistant.** The component's in-process server entry, the app, and the Docker and PyPI HTTP servers are independent ways to run the same server. Running two against one instance is not supported; the component's File & YAML Tools entry next to an external server is fine. Keeping two entries for the same server in one client (for example a local `uvx --python 3.14 ha-mcp@latest` entry alongside an app or component URL) is a known cause of connection hangs.
-> - **No per-client Home Assistant access.** ha-mcp has no accounts of its own: clients that share one server share its Home Assistant access, even when a remote-access sign-in decides who may connect. [OAuth mode](docs/OAUTH.md) (`ha-mcp-oauth`) lets each user enter their own Home Assistant token instead; it runs on the standalone Docker/PyPI server only and is an advanced beta feature, not recommended for regular use.
-> - **Concurrent writes.** Several clients writing at once, and parallel calls to the same write tool, are not officially supported, even where the server allows them. `ha_tool_concurrency` (`HA_TOOL_CONCURRENCY`) caps Home Assistant tool calls across the whole server; it cannot tell clients apart and does not make simultaneous edits safe.
+</details>
 
-### Other install methods
+<details>
+<summary><b>🐳 Docker, PyPI and other standalone servers</b></summary>
 
-Most installations should use the HA-MCP integration or the app above. These standalone servers run outside Home Assistant, for advanced setups such as a separate host or a server you manage yourself. The [Setup Wizard](https://homeassistant-ai.github.io/ha-mcp/setup/) generates the exact client-specific config for each.
+These standalone servers run outside Home Assistant, for advanced setups such as a separate host or a server you manage yourself. The [Setup Wizard](https://homeassistant-ai.github.io/ha-mcp/setup/) generates the exact client-specific config for each.
 
 Running the server on the same machine as your AI client? Unless another machine needs to connect, bind it to that machine: `MCP_HOST=127.0.0.1` for uvx/pip, or `-p 127.0.0.1:8086:8086` for Docker. See [SECURITY.md](SECURITY.md#local-network-is-the-trusted-zone-for-standard-mode).
 
@@ -149,6 +165,8 @@ Running the server on the same machine as your AI client? Unless another machine
 - **PyPI / uvx (HTTP server):** run the published `ha-mcp` package with `uvx --python 3.14 --from ha-mcp@latest ha-mcp-web` (or run `ha-mcp-web` after installing with pip) as a streamable-HTTP server the same way. Details in the [Setup Wizard](https://homeassistant-ai.github.io/ha-mcp/setup/).
 - **Local stdio (deprecated and unsupported):** the AI client launches HA-MCP directly. Existing users can [migrate their settings](https://homeassistant-ai.github.io/ha-mcp/setup/#migrate-local-stdio) to the integration (recommended) or to a standalone server.
 - **OIDC authentication:** gate remote access behind an external identity provider (Authentik, Keycloak, Auth0, etc.) instead of a secret URL — all authenticated users share the server's Home Assistant credentials. See [OIDC Mode](docs/oidc.md).
+
+</details>
 
 ### Server configuration
 

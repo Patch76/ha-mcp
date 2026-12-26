@@ -5,6 +5,15 @@ import PlatformIcon from '../components/PlatformIcon.astro';
 
 const base = import.meta.env.BASE_URL;
 
+const testPrompt = `Help me try HA-MCP on a throwaway Home Assistant. Follow
+https://github.com/homeassistant-ai/ha-mcp/blob/master/docs/test-environment.md
+First check what I already have, as described there. Then tell me in plain
+words which option fits and what is missing, and ask me before you install
+anything, create an account or fork, or start it. Do not connect to my real
+Home Assistant. When it runs, connect yourself to HA-MCP, give me the address
+and login of the test Home Assistant, suggest three things to try, and tell me
+how to stop it.`;
+
 const withBase = (path: string) => {
   const cleanPath = path.startsWith('/') ? path : `/${path}`;
   return `${base}${cleanPath}`;
@@ -77,11 +86,14 @@ const withBase = (path: string) => {
         <p class="text-[var(--text-secondary)] max-w-2xl mx-auto">You keep using the AI app you already know. HA-MCP gives it the tools to work with your Home Assistant.</p>
       </div>
 
-      <ol class="grid md:grid-cols-3 gap-4 max-w-5xl mx-auto">
+      <img src="https://raw.githubusercontent.com/homeassistant-ai/ha-mcp/master/docs/img/how-it-works.svg" alt="You ask for a phone alert when a leak sensor goes offline. Your AI app uses HA-MCP to create an automation. Home Assistant sends the alert even after you close the chat." width="1080" height="283" class="hidden md:block w-full h-auto max-w-5xl mx-auto" loading="lazy" />
+
+      <!-- The diagram's text is too small to read on a phone -->
+      <ol class="grid gap-4 md:hidden">
         {[
-          { title: "You", desc: "Ask in plain words: \"Turn on the porch light at sunset.\"" },
-          { title: "Your AI app", desc: "Understands you, picks the right tools, and tells you what was done." },
-          { title: "Home Assistant", desc: "Gets the new automation. HA-MCP is the link that runs the tools here." },
+          { title: "You", desc: "“Notify me on my phone if a leak sensor goes offline.”" },
+          { title: "Your AI app", desc: "Uses HA-MCP to create an automation." },
+          { title: "Home Assistant", desc: "Sends the alert even after you close the chat." },
         ].map(({ title, desc }, i) => (
           <li class="glass-card rounded-xl p-5">
             <h3 class="font-display font-semibold text-white mb-1.5"><span class="text-brand tabular-nums">{i + 1}.</span> {title}</h3>
@@ -89,8 +101,19 @@ const withBase = (path: string) => {
           </li>
         ))}
       </ol>
+    </section>
 
-      <p class="text-center text-[var(--text-secondary)] text-sm mt-6">Not ready to use your own smart home? <a href="https://github.com/homeassistant-ai/ha-mcp/blob/master/docs/test-environment.md" target="_blank" rel="noopener noreferrer" class="text-brand underline">Let your AI set up a throwaway Home Assistant to try it on</a>.</p>
+    <!-- Test environment -->
+    <section class="mb-24">
+      <div class="text-center mb-6">
+        <h2 class="font-display text-3xl md:text-4xl font-bold text-white mb-3 tracking-tight">Try HA-MCP in a Test Environment</h2>
+        <p class="text-[var(--text-secondary)] max-w-2xl mx-auto">Want to look around before you install it? Your AI coding agent can set up a separate Home Assistant with demo devices.</p>
+      </div>
+      <details class="glass-card rounded-xl p-5 max-w-3xl mx-auto">
+        <summary class="text-white font-medium cursor-pointer">Show the prompt for Claude Code, Codex or another coding agent</summary>
+        <pre class="mt-4 pr-14 whitespace-pre-wrap text-sm"><code>{testPrompt}</code></pre>
+      </details>
+      <p class="text-center text-sm mt-4"><a href="https://github.com/homeassistant-ai/ha-mcp/blob/master/docs/test-environment.md" target="_blank" rel="noopener noreferrer" class="text-brand underline">Set it up yourself, or see the other ways</a></p>
     </section>
 
     <!-- Quick Start -->
@@ -114,24 +137,24 @@ const withBase = (path: string) => {
                   <h3 class="font-display font-semibold text-white text-lg">HA Custom Component</h3>
                   <span class="px-2 py-0.5 text-xs rounded-full bg-brand/[0.12] text-brand font-medium">Recommended &mdash; every Home Assistant installation type</span>
                 </div>
-                <p class="text-[var(--text-secondary)] text-sm leading-relaxed">Runs the full ha-mcp server inside Home Assistant &mdash; every installation type (Home Assistant OS, Supervised, Container, Core), with full feature parity. Reachable on your local network, or remotely through a built-in Home Assistant webhook via Nabu Casa or your reverse proxy. Works with Claude Desktop, Claude.ai, ChatGPT and any other MCP client.</p>
+                <p class="text-[var(--text-secondary)] text-sm leading-relaxed">Runs the full ha-mcp server inside Home Assistant &mdash; every installation type (Home Assistant OS, Supervised, Container, Core), with full feature parity. Requires Home Assistant 2026.12.1 or newer and an administrator account. Reachable on your local network, or remotely through a built-in Home Assistant webhook via Nabu Casa or your reverse proxy. Works with Claude Desktop, Claude.ai, ChatGPT and any other MCP client.</p>
               </div>
             </div>
             <div class="grid md:grid-cols-[1fr_auto] gap-6 md:items-center">
               <ol class="text-[var(--text-secondary)] space-y-2 text-sm">
-                <li class="flex gap-2"><span class="text-[var(--text-muted)] tabular-nums">1.</span> Install <strong class="text-white/70">HA-MCP — Manage Home Assistant with AI</strong> from the Marketplace, then restart Home Assistant.</li>
-                <li class="flex gap-2"><span class="text-[var(--text-muted)] tabular-nums">2.</span> <strong class="text-white/70">Settings &rarr; Devices &amp; Services &rarr; Add Integration</strong>, then choose <strong class="text-white/70">HA-MCP Server</strong>.</li>
-                <li class="flex gap-2"><span class="text-[var(--text-muted)] tabular-nums">3.</span> Copy the URL from the entry's <strong class="text-white/70">Configure</strong> screen, connect your client, and ask: <em class="text-white/70">"Can you see my Home Assistant?"</em></li>
+                <li class="flex gap-2"><span class="text-[var(--text-muted)] tabular-nums">1.</span> <span><strong class="text-white/70">Install and restart.</strong> Install HA-MCP from the Marketplace, then restart Home Assistant.</span></li>
+                <li class="flex gap-2"><span class="text-[var(--text-muted)] tabular-nums">2.</span> <span><strong class="text-white/70">Add HA-MCP Server and follow the prompts.</strong> Go to Settings &rarr; Devices &amp; Services &rarr; Add Integration and search for HA-MCP. Choose local network or remote access, or both, so your AI app can connect.</span></li>
+                <li class="flex gap-2"><span class="text-[var(--text-muted)] tabular-nums">3.</span> <span><strong class="text-white/70">Connect your AI app.</strong> Copy the URL from the entry's Configure screen into your app, then ask: <em>"Can you see my Home Assistant?"</em></span></li>
               </ol>
               <div class="flex flex-col sm:flex-row md:flex-col gap-3 md:w-56 flex-shrink-0">
                 <a href="https://my.home-assistant.io/redirect/marketplace_repository/?owner=homeassistant-ai&repository=ha-mcp&category=integration" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 bg-brand hover:bg-brand-light text-surface-0 font-semibold rounded-xl transition-colors text-center text-sm">Install via the Marketplace</a>
                 <a href="https://github.com/homeassistant-ai/ha-mcp/blob/master/docs/in-process-server.md" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 bg-white/[0.05] hover:bg-white/[0.08] text-white font-semibold rounded-xl border border-white/[0.08] transition-colors text-center text-sm">Full docs &rarr;</a>
-                <a href={withBase('/setup')} class="px-5 py-2.5 bg-white/[0.05] hover:bg-white/[0.08] text-white font-semibold rounded-xl border border-white/[0.08] transition-colors text-center text-sm">Setup Wizard &rarr;</a>
+                <a href={withBase('/setup/?method=ha-component')} class="px-5 py-2.5 bg-white/[0.05] hover:bg-white/[0.08] text-white font-semibold rounded-xl border border-white/[0.08] transition-colors text-center text-sm">Setup Wizard &rarr;</a>
               </div>
             </div>
           </div>
         </div>
-        <p class="text-center text-[var(--text-muted)] text-sm mt-4">Prefer the app (add-on) on Home Assistant OS? <a href={withBase('/guide-addon')} class="text-brand hover:underline">App setup guide &rarr;</a></p>
+        <p class="text-center text-[var(--text-muted)] text-sm mt-4">Other installation methods: <a href={withBase('/guide-addon')} class="text-brand hover:underline">Home Assistant app (add-on)</a> or <a href={withBase('/setup')} class="text-brand hover:underline">Docker and PyPI in the Setup Wizard</a></p>
       </div>
 
       <p class="text-center text-sm">Already using Local stdio? <a href={withBase('/setup/#migrate-local-stdio')} class="text-brand underline">Migrate your settings</a>.</p>
