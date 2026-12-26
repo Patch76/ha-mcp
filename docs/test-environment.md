@@ -50,7 +50,8 @@ before it changes anything.
 When the test environment runs, the agent gives the user the address and login of
 the test Home Assistant, three things to try and how to stop it. Then it connects
 itself to HA-MCP. The order matters, because many apps load a new MCP server only
-in a new session.
+in a new session. With Docker, the agent makes sure that both commands keep
+running when its own session ends, or asks the user to run them in two terminals.
 
 ## Docker on your computer
 
