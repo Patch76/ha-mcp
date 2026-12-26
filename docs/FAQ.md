@@ -631,7 +631,7 @@ The allowed directories are not listed here. They differ between read and write,
 
 After installing, restart Home Assistant. Then open **Settings** > **Devices & Services** > **Add Integration** and search for **HA-MCP**, then pick the entry type: **HA-MCP Server** (the in-process server, the recommended install) or **HA-MCP File & YAML Tools** (the file/YAML services described above).
 
-**Manual install:** Copy `custom_components/ha_mcp_tools/` from the [repository](https://github.com/homeassistant-ai/ha-mcp) into your HA config's `custom_components/` directory. Restart Home Assistant, then add the integration as described above.
+**Manual install:** Download `ha_mcp_tools.zip` from the [latest release](https://github.com/homeassistant-ai/ha-mcp/releases/latest) and extract it into `custom_components/ha_mcp_tools/` in your HA config directory. Don't copy the folder from the repository: files it needs are only in the ZIP. Restart Home Assistant, then add the integration as described above.
 
 ### Using it next to the app, Docker or another server
 
@@ -639,7 +639,7 @@ Install the component there too. Without it, HA-MCP can do much less. New featur
 
 When the server runs as the HA-MCP app, `ha_manage_app` reaches another app's web UI through Ingress only with the component: Supervisor opens Ingress sessions for Home Assistant, not for apps. Without it, the call returns the installation hint; an app's own exposed port (`port`) still works.
 
-A server that runs outside Home Assistant (the app, Docker or pip) needs the component of its own release for the tools that use it. After a server update, update HA-MCP in the Marketplace, or for a manual install copy the complete `custom_components/ha_mcp_tools/` directory of the same release again. Then restart Home Assistant; until then those tools return an error that says so. If the error says the component is still starting after a restart, try again within 60 seconds. The in-process server always runs the release its component ships with. See [component compatibility](agents/custom-component.md#compatibility) for details.
+A server that runs outside Home Assistant (the app, Docker or pip) needs the component of its own release for the tools that use it. After a server update, update HA-MCP in the Marketplace, or for a manual install replace the complete `custom_components/ha_mcp_tools/` directory with the contents of `ha_mcp_tools.zip` from the same release. Then restart Home Assistant; until then those tools return an error that says so. If the error says the component is still starting after a restart, try again within 60 seconds. The in-process server always runs the release its component ships with. See [component compatibility](agents/custom-component.md#compatibility) for details.
 
 ### Do I also need to enable feature flags?
 

@@ -85,9 +85,10 @@ Searching for **HA-MCP** finds either name.
    repository. Keep it on that one repository: the Marketplace allows one
    listing per integration, so do not also download the main repository over
    it (`ha_manage_hacs` routes a download of either to the installed one). Or,
-   without the Marketplace, copy the `custom_components/ha_mcp_tools` directory from this repository
-   into your Home Assistant `config/custom_components/` directory (so you end up
-   with `config/custom_components/ha_mcp_tools/`). Restart Home Assistant.
+   without the Marketplace, download `ha_mcp_tools.zip` from the
+   [latest release](https://github.com/homeassistant-ai/ha-mcp/releases/latest) and
+   extract it into `config/custom_components/ha_mcp_tools/`. Don't copy the folder
+   from this repository: files it needs are only in the ZIP. Restart Home Assistant.
 2. **Add the in-process server entry.** Go to **Settings → Devices & Services →
    Add Integration**, search for **HA-MCP**, and choose **HA-MCP Server** on
    the menu that appears. The server acts with an
@@ -271,7 +272,7 @@ Configure screen holds its extra file paths and extra YAML write keys.)
 
 ### Server updates
 
-Update the integration under **Settings → System → Updates**, then restart Home Assistant. The Marketplace download includes the matching server. For a manual update, copy the complete component directory and restart.
+Update the integration under **Settings → System → Updates**, then restart Home Assistant. The Marketplace download includes the matching server. For a manual update, replace the complete component directory with the contents of the new release's `ha_mcp_tools.zip` and restart.
 
 HA-MCP is in the default catalog, which the Marketplace refreshes every six
 hours without a GitHub connection. Custom repositories, including the
