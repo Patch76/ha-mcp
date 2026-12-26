@@ -123,8 +123,8 @@ need a GitHub account, the
    `gh repo fork homeassistant-ai/ha-mcp --clone=false`. Already have a fork?
    Bring its `master` up to date with `gh repo sync <you>/ha-mcp`.
 2. Follow steps 1 to 4 of the [dev environment guide](dev-ha-env.md), with
-   `track_ref=master` for the latest development version, or with the name of your
-   own branch to test your changes. You get two links:
+   `track_ref=master` for the latest development version, or with the name of a
+   branch on your fork to test your own changes. You get two links:
    `HA:` is the test Home Assistant, `MCP:` is HA-MCP connected to it.
 3. Add the `MCP:` link to your AI app as an HTTP MCP server. It is reachable
    from the internet, so it also works for claude.ai and on your phone. In Claude
