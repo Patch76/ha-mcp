@@ -65,6 +65,9 @@ You keep using the AI app you already know. HA-MCP gives it the tools to work wi
 
 ---
 
+<!-- The configuration error message links to this old section name. -->
+<a name="-installation"></a>
+
 ## 🚀 Get Started
 
 The **HA-MCP integration** runs the full server inside Home Assistant, on every installation type. You need **Home Assistant 2026.12.1 or newer** and an **administrator account**. You can also [try it in a test environment](docs/test-environment.md) first.

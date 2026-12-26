@@ -101,6 +101,9 @@ Things to ask your AI:
 - *"Build me a dashboard for the living room."*
 - *"Which automations do I have, and does any of them have a problem?"*
 
+The test home is in Amsterdam but uses the Toronto time zone, so its sunset comes
+in the morning.
+
 This setup runs without the HA-MCP integration, so HA-MCP can do less here. For
 example, it cannot search the catalog of integrations. The dev environment below
 includes it.
@@ -129,8 +132,8 @@ need a GitHub account, the
 3. Add the `MCP:` link to your AI app as an HTTP MCP server. It is reachable
    from the internet, so it also works for claude.ai and on your phone. In Claude
    Code, use the same command as in the Docker option with this link.
-4. Open the `HA:` link to watch. Login and language are the same as in the
-   Docker option.
+4. Open the `HA:` link to watch. The login, the language and the things to ask
+   are the same as in the Docker option.
 
 Cancel the run on your fork's **Actions** tab when you are done. It ends by
 itself after about 5.5 hours, and the Home Assistant is gone with it.
