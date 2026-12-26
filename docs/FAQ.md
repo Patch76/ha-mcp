@@ -633,7 +633,7 @@ After installing, restart Home Assistant. Then open **Settings** > **Devices & S
 
 ### Using it next to the app, Docker or another server
 
-Install the component there too. Without it, HA-MCP can do much less, and running it that way no longer gets new features or fixes. Add its **HA-MCP File & YAML Tools** entry, not **HA-MCP Server**.
+Install the component there too. Without it, HA-MCP can do much less, and what it can do that way is no longer improved: new features are built for the integration. Add its **HA-MCP File & YAML Tools** entry, not **HA-MCP Server**.
 
 If an external server says the component is starting after a Home Assistant restart, try again within 60 seconds. If it reports a component of another version, update the integration in the Marketplace. See [component compatibility](agents/custom-component.md#compatibility) for details.
 
@@ -649,6 +649,8 @@ Yes. The component is required, but the tools are also gated by feature flags fo
 |----------|---------|
 | `HAMCP_ENABLE_FILESYSTEM_TOOLS=true` | `ha_list_files`, `ha_read_file`, `ha_write_file`, `ha_delete_file`, `ha_config_get_yaml` |
 | `ENABLE_YAML_CONFIG_EDITING=true` | `ha_config_set_yaml` |
+
+`ENABLE_BETA_FEATURES=true` must be on as well, otherwise neither flag has an effect. You can also switch all of them on the settings page. See [Beta Features](beta.md).
 
 The split is deliberate: YAML *reads* sit behind the filesystem flag, and only YAML *edits* need `ENABLE_YAML_CONFIG_EDITING`.
 
