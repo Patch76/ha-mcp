@@ -633,7 +633,7 @@ After installing, restart Home Assistant. Then open **Settings** > **Devices & S
 
 ### Using it next to the app, Docker or another server
 
-Install the component there too. Without it, HA-MCP can do much less, and what it can do that way is no longer improved: new features are built for the integration. Add its **HA-MCP File & YAML Tools** entry, not **HA-MCP Server**.
+Install the component there too. Without it, HA-MCP can do much less. New features are built for the integration, and the reduced replacements used without it are no longer improved. Add its **HA-MCP File & YAML Tools** entry, not **HA-MCP Server**.
 
 If an external server says the component is starting after a Home Assistant restart, try again within 60 seconds. If it reports a component of another version, update the integration in the Marketplace. See [component compatibility](agents/custom-component.md#compatibility) for details.
 
