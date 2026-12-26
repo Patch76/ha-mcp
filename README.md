@@ -61,7 +61,7 @@ You keep using the AI app you already know. HA-MCP gives it the tools to work wi
 
 ## 🚀 Get Started
 
-The **HA-MCP integration** runs the full server inside Home Assistant, on every installation type. You need **Home Assistant 2026.12.1 or newer** and an **administrator account**. Rather not start with your own home? [Try it in a test environment](docs/test-environment.md) first.
+The **HA-MCP integration** runs the full server inside Home Assistant, on every installation type. You need **Home Assistant 2026.12.1 or newer** and an **administrator account**. You can also [try it in a test environment](docs/test-environment.md) first.
 
 The **Setup Wizard** walks you through it for your AI app: Claude, ChatGPT, Gemini CLI, Open WebUI, VS Code, Cursor and more.
 
@@ -92,7 +92,7 @@ Or follow the three steps here:
 
 **Connect URL.** The Configure screen gives you a Home Assistant webhook URL for remote clients — `https://<your-ha-domain>/api/webhook/<webhook-id>` through Nabu Casa or any reverse proxy already pointed at Home Assistant (locally, `http://<ha-host>:8123/api/webhook/<webhook-id>`). For clients on the same network, the server is also reachable directly at `http://<ha-ip>:9584/private_<random>`.
 
-- **Replaces other install methods:** the in-process server is a complete, standalone ha-mcp install — it takes the place of the app (add-on), Docker, and standalone Python and Local stdio methods. Run only one; do not run the in-process server alongside another install.
+- **Replaces other install methods:** the in-process server is a complete, standalone ha-mcp install — it takes the place of the app (add-on), Docker, and standalone Python and Local stdio methods.
 - **Local only?** Leave remote access disabled at setup (or turn off **Remote access via webhook** in the entry options) — no webhook is registered at all, while the direct port and sidebar panel keep working.
 - **Settings panel:** while the server runs, an admin-only **HA-MCP** panel appears in the Home Assistant sidebar for managing tools, feature flags, backups, and themes. You can export and import your settings there to [move between the mirror and catalog installations](docs/FAQ.md#do-i-need-to-move-from-homeassistant-aiha-mcp-integration-to-the-catalog-listing) or [from the app, Docker or a standalone server](docs/FAQ.md#can-i-move-my-settings-between-the-app-docker-standalone-and-the-in-process-server).
 - **Manual install (no Marketplace):** copy `custom_components/ha_mcp_tools/` from this repository into your Home Assistant `config/custom_components/` directory, then restart and add the integration as above.
@@ -125,7 +125,7 @@ Using the integration? Skip this section. Run only one HA-MCP server per Home As
 2. Go to **Settings → Devices & Services → Add Integration**, search for **HA-MCP** and choose **HA-MCP File & YAML Tools**.
 3. Keep the server and the integration on the same version. After a server update, update HA-MCP in the Marketplace too and restart Home Assistant.
 
-The entry does not turn on the file and YAML tools by itself. They stay off until you enable these [beta features](docs/beta.md). [More about the integration next to another server →](docs/FAQ.md#custom-component-ha_mcp_tools)
+The entry does not turn on the file and YAML tools by itself. They stay off until you enable these [beta features](docs/beta.md). [More about the integration next to another server →](docs/FAQ.md#using-it-next-to-the-app-docker-or-another-server)
 
 </details>
 
@@ -208,7 +208,7 @@ Rather not start with your own home? An AI coding agent can set up a separate Ho
 <details>
 <summary><b>Show the prompt for Claude Code, Codex or another coding agent</b></summary>
 
-It checks what you already have, tells you what is missing, and asks before it installs anything.
+It checks what you already have and tells you what is missing.
 
 ```text
 Help me try HA-MCP on a throwaway Home Assistant. Follow
@@ -303,6 +303,9 @@ HA-MCP brings the [Home Assistant Agent Skills](https://github.com/homeassistant
 Your assistant reads them with the `ha_get_skill_guide` tool. By default, calling services and writing automations, scripts, scenes, helpers, dashboards, YAML or Assist pipelines stay blocked until it has done so. The settings page lists these tools under **Strict best-practices mode**. Apps that support MCP resources can also read the skills as `skill://` resources.
 
 ---
+
+<!-- Released versions link to these two old section names. -->
+<a name="smaller-or-local-llms-ollama-etc"></a><a name="per-url-tool-catalog"></a>
 
 ## 🔍 Smaller or Local LLMs
 
