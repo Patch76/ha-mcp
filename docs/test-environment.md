@@ -22,7 +22,7 @@ Give this prompt to Claude Code, Codex or another coding agent:
 
 ```text
 Help me try HA-MCP on a throwaway Home Assistant. Follow
-https://github.com/homeassistant-ai/ha-mcp/blob/master/docs/test-environment.md
+https://github.com/Patch76/ha-mcp/blob/docs/readme-newcomers/docs/test-environment.md
 Ask me before you install anything, create an account or fork, or start it.
 Do not connect to my real Home Assistant.
 ```

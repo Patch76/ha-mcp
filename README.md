@@ -53,7 +53,7 @@ Spend less time configuring, more time enjoying your smart home.
 
 ## 🧩 How It Works
 
-![You ask for a phone alert when a leak sensor goes offline. Your AI app uses HA-MCP to create an automation. Home Assistant sends the alert even after you close the chat.](https://raw.githubusercontent.com/homeassistant-ai/ha-mcp/master/docs/img/how-it-works.svg)
+![You ask for a phone alert when a leak sensor goes offline. Your AI app uses HA-MCP to create an automation. Home Assistant sends the alert even after you close the chat.](https://raw.githubusercontent.com/Patch76/ha-mcp/docs/readme-newcomers/docs/img/how-it-works.svg)
 
 You keep using the AI app you already know. HA-MCP gives it the tools to work with your Home Assistant. The two talk over **MCP** (Model Context Protocol), an open standard for connecting AI apps to other software, so any AI app that supports MCP will do.
 
@@ -193,7 +193,7 @@ It checks what you already have, tells you what is missing, and asks before it i
 
 ```text
 Help me try HA-MCP on a throwaway Home Assistant. Follow
-https://github.com/homeassistant-ai/ha-mcp/blob/master/docs/test-environment.md
+https://github.com/Patch76/ha-mcp/blob/docs/readme-newcomers/docs/test-environment.md
 Ask me before you install anything, create an account or fork, or start it.
 Do not connect to my real Home Assistant.
 ```
