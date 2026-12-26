@@ -11,7 +11,10 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 
 # The file, and the number by the words around it.
 COUNT_SITES: dict[str, tuple[str, ...]] = {
-    "README.md": (r"(?<=catalog \(~)\d+(?= tools\))", r"(?<=instead of )\d+(?=\.)"),
+    "docs/tool-discovery.md": (
+        r"(?<=catalog \(~)\d+(?= tools\))",
+        r"(?<=instead of )\d+(?=\.)",
+    ),
     ".env.example": (r"(?<=catalog \(~)\d+(?= tools\))",),
     "docs/FAQ.md": (r"(?<=\| )\d+(?= comprehensive tools \|)",),
     "site/src/pages/faq.astro": (r"(?<=>)\d+(?= comprehensive tools<)",),
