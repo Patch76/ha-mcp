@@ -280,17 +280,19 @@ Do not connect to my real Home Assistant.
 
 ---
 
-## 🆚 ha-mcp vs. Home Assistant's built-in MCP Server
+## 🆚 HA-MCP vs. Home Assistant's built-in MCP Server
 
-Home Assistant has its own [MCP server](https://www.home-assistant.io/integrations/mcp_server/), and it has grown a lot: with an administrator account, it now reaches far beyond voice control. HA-MCP goes further when you want your assistant to **build** things.
+Home Assistant has its own [MCP server](https://www.home-assistant.io/integrations/mcp_server/). With an administrator account, it can do much more than voice control. HA-MCP goes further when you want your assistant to **build** things.
 
 | What your assistant can do | Built-in MCP Server | HA-MCP |
 |------------|:-------------------:|:------:|
 | Control devices and read their states | Yes | Yes |
-| Read history, logs and automation traces | Yes | Yes |
+| Reach devices you have not exposed to Assist | Only with an administrator account | Yes |
+| Read logs and automation traces | Yes | Yes |
+| Look up what happened earlier | Only for number sensors, such as temperature | Yes |
 | Organize areas, floors, labels, devices and entities | Yes | Yes |
 | Add integrations and fix repair issues | Yes | Yes |
-| Create and edit automations, scripts and scenes | No, it can only read them | Yes |
+| Create and edit automations, scripts and scenes | No, only read and run them | Yes |
 | Build and edit dashboards | Only the Energy settings | Yes |
 | Create helpers | Some, such as groups and templates | Yes, also toggles, timers and schedules |
 | Look at camera pictures | No | Yes |
