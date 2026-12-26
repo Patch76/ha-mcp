@@ -81,7 +81,7 @@ how to stop it.
 
 </details>
 
-[Set it up yourself, or see the other ways →](docs/test-environment.md)
+[Set it up yourself with Docker or on GitHub →](docs/test-environment.md)
 
 ---
 
@@ -104,7 +104,7 @@ The **HA-MCP integration** runs the full server inside Home Assistant, on every 
 
 **Marketplace.** Accept its first-run warning when you open it for the first time. HA-MCP is in the default catalog, so installing it and receiving its updates do not require connecting GitHub or adding a custom repository. Already installed from the earlier `homeassistant-ai/ha-mcp-integration` repository? It keeps receiving the same releases. Keep GitHub connected in the Marketplace for its background checks on that custom repository. Older installed releases may still appear as **HA-MCP Custom Component**; searching for **HA-MCP** matches both names.
 
-**Remote sign-in.** Under **Remote access through Home Assistant**, **Home Assistant sign-in** adds a login to the URL.
+**Remote sign-in.** With **Secret URL**, the URL itself is the credential. Choose **Home Assistant sign-in** under **Remote access through Home Assistant** to require a Home Assistant account login instead. You can change this later on the Configure screen under **Authentication mode** (`ha_auth`).
 
 **Configure screen.** You find it under **Settings → Devices & Services → “HA-MCP — Manage Home Assistant with AI” → HA-MCP Server → Configure**. A notification confirms the server started and points you there.
 
@@ -113,7 +113,6 @@ The **HA-MCP integration** runs the full server inside Home Assistant, on every 
 - **Replaces other install methods:** the in-process server is a complete, standalone ha-mcp install — it takes the place of the app (add-on), Docker, and standalone Python and Local stdio methods. Run only one; do not run the in-process server alongside another install.
 - **Local only?** Leave remote access disabled at setup (or turn off **Remote access via webhook** in the entry options) — no webhook is registered at all, while the direct port and sidebar panel keep working.
 - **Settings panel:** while the server runs, an admin-only **HA-MCP** panel appears in the Home Assistant sidebar for managing tools, feature flags, backups, and themes. You can export and import your settings there to [move between the mirror and catalog installations](docs/FAQ.md#do-i-need-to-move-from-homeassistant-aiha-mcp-integration-to-the-catalog-listing) or [from the app, Docker or a standalone server](docs/FAQ.md#can-i-move-my-settings-between-the-app-docker-standalone-and-the-in-process-server).
-- **Optional authentication:** set **Authentication mode** to `ha_auth` to require a Home Assistant account sign-in instead of using the secret URL as the credential.
 - **Manual install (no Marketplace):** copy `custom_components/ha_mcp_tools/` from this repository into your Home Assistant `config/custom_components/` directory, then restart and add the integration as above.
 
 The component's second entry type, the **File & YAML services entry** (**HA-MCP File & YAML Tools**), is only needed if you enable ha-mcp's opt-in file and YAML editing tools (feature flags, off by default) — skip it otherwise; you can add it later at any time. It works with any server type (in-process, app, Docker, or stdio).

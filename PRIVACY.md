@@ -48,12 +48,13 @@ When you use ha-mcp, your MCP client accesses data from your Home Assistant inst
 ## Services Ha-mcp Communicates With
 
 - **Your Home Assistant instance** — via the URL and token you provide
-- **Your MCP client** — the application that runs ha-mcp
+- **Your MCP client** — the AI app that connects to ha-mcp
+- **PyPI and GitHub** — to check for new ha-mcp versions and to read release notes
 - **A telemetry server** — *planned future feature, not currently active*; when active it would follow your Home Assistant analytics/telemetry setting, which you can override (opt out)
 
 ## Data Security
 
-- Your Home Assistant credentials are stored locally by your MCP client
+- Your Home Assistant credentials are stored where ha-mcp runs or is configured: in Home Assistant for the integration, otherwise in the configuration of your server or MCP client
 - Bug reports are only sent when you explicitly approve
 - Anonymous telemetry (when implemented) will contain no identifying information
 

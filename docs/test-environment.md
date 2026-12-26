@@ -101,12 +101,14 @@ GitHub runs the test Home Assistant for you. To start it, you or your agent
 need a GitHub account, the
 [GitHub CLI](https://cli.github.com/) (`gh`) logged in to it, and `openssl`.
 
-1. Follow steps 1 to 4 of the [dev environment guide](dev-ha-env.md), with
-   `track_ref=master` for the latest development version. You get two links: `HA:` is the
-   test Home Assistant, `MCP:` is HA-MCP connected to it.
-2. Add the `MCP:` link to your AI app as an HTTP MCP server. It is reachable
+1. [Fork the repository](https://github.com/homeassistant-ai/ha-mcp/fork), or run
+   `gh repo fork homeassistant-ai/ha-mcp --clone=false`.
+2. Follow steps 1 to 4 of the [dev environment guide](dev-ha-env.md), with
+   `track_ref=master` for the latest development version. You get two links:
+   `HA:` is the test Home Assistant, `MCP:` is HA-MCP connected to it.
+3. Add the `MCP:` link to your AI app as an HTTP MCP server. It is reachable
    from the internet, so it also works for claude.ai and on your phone.
-3. Open the `HA:` link to watch. Login and language are the same as in the
+4. Open the `HA:` link to watch. Login and language are the same as in the
    Docker option.
 
 Cancel the run on your fork's **Actions** tab when you are done. It ends by

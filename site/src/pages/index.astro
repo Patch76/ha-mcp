@@ -111,9 +111,9 @@ const withBase = (path: string) => {
       </div>
       <details class="glass-card rounded-xl p-5 max-w-3xl mx-auto">
         <summary class="text-white font-medium cursor-pointer">Show the prompt for Claude Code, Codex or another coding agent</summary>
-        <pre class="mt-4 pr-14 whitespace-pre-wrap text-sm"><code>{testPrompt}</code></pre>
+        <pre class="code-block mt-4 !pr-14 whitespace-pre-wrap"><code>{testPrompt}</code></pre>
       </details>
-      <p class="text-center text-sm mt-4"><a href="https://github.com/homeassistant-ai/ha-mcp/blob/master/docs/test-environment.md" target="_blank" rel="noopener noreferrer" class="text-brand underline">Set it up yourself, or see the other ways</a></p>
+      <p class="text-center text-sm mt-4"><a href="https://github.com/homeassistant-ai/ha-mcp/blob/master/docs/test-environment.md" target="_blank" rel="noopener noreferrer" class="text-brand underline">Set it up yourself with Docker or on GitHub</a></p>
     </section>
 
     <!-- Quick Start -->
@@ -137,7 +137,7 @@ const withBase = (path: string) => {
                   <h3 class="font-display font-semibold text-white text-lg">HA Custom Component</h3>
                   <span class="px-2 py-0.5 text-xs rounded-full bg-brand/[0.12] text-brand font-medium">Recommended &mdash; every Home Assistant installation type</span>
                 </div>
-                <p class="text-[var(--text-secondary)] text-sm leading-relaxed">Runs the full ha-mcp server inside Home Assistant &mdash; every installation type (Home Assistant OS, Supervised, Container, Core), with full feature parity. Requires Home Assistant 2026.12.1 or newer and an administrator account. Reachable on your local network, or remotely through a built-in Home Assistant webhook via Nabu Casa or your reverse proxy. Works with Claude Desktop, Claude.ai, ChatGPT and any other MCP client.</p>
+                <p class="text-[var(--text-secondary)] text-sm leading-relaxed">Runs the full ha-mcp server inside Home Assistant (Home Assistant OS, Supervised, Container or Core), with full feature parity. Requires Home Assistant 2026.12.1 or newer and an administrator account. Reachable on your local network, or remotely through a built-in Home Assistant webhook via Nabu Casa or your reverse proxy. Works with Claude Desktop, Claude.ai, ChatGPT and any other MCP client.</p>
               </div>
             </div>
             <div class="grid md:grid-cols-[1fr_auto] gap-6 md:items-center">
