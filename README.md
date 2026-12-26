@@ -69,6 +69,10 @@ You keep using the AI app you already know. HA-MCP gives it the tools to work wi
 
 The **HA-MCP integration** runs the full server inside Home Assistant, on every installation type. You need **Home Assistant 2026.12.1 or newer** and an **administrator account**. You can also [try it in a test environment](docs/test-environment.md) first.
 
+<p>
+<a href="https://my.home-assistant.io/redirect/marketplace_repository/?owner=homeassistant-ai&amp;repository=ha-mcp&amp;category=integration"><img src="https://my.home-assistant.io/badges/marketplace_repository.svg" alt="Open HA-MCP in the Home Assistant Marketplace" height="40"></a>
+</p>
+
 The **Setup Wizard** shows the steps for your AI app: Claude, ChatGPT, Gemini CLI, Open WebUI, VS Code, Cursor and more.
 
 <p>
@@ -289,7 +293,7 @@ Home Assistant has its own [MCP server](https://www.home-assistant.io/integratio
 | Control devices and read their states | Yes | Yes |
 | Reach devices you have not exposed to Assist | Only with an administrator account | Yes |
 | Read logs and automation traces | Yes | Yes |
-| Look up what happened earlier | Only for number sensors, such as temperature | Yes |
+| Look up past states and values | Only for number sensors, such as temperature | Yes |
 | Organize areas, floors, labels, devices and entities | Yes | Yes |
 | Add integrations and fix repair issues | Yes | Yes |
 | Create and edit automations, scripts and scenes | No, only read and run them | Yes |
