@@ -918,13 +918,11 @@ def generated_files(tools: list[dict]) -> dict[Path, str]:
     files = {
         TOOLS_JSON_PATH: generate_tools_json(tools),
         DOCS_PATH: update_docs(tools),
+        README_PATH: update_readme(tools),
     }
     for relative in tool_count_sites.COUNT_SITES:
         path = REPO_ROOT / relative
-        content = update_readme(tools) if path == README_PATH else None
-        files[path] = tool_count_sites.update_counts(
-            len(tools), relative, content=content
-        )
+        files[path] = tool_count_sites.update_counts(len(tools), relative)
     return files
 
 

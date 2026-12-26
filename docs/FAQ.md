@@ -631,6 +631,16 @@ After installing, restart Home Assistant. Then open **Settings** > **Devices & S
 
 **Manual install:** Copy `custom_components/ha_mcp_tools/` from the [repository](https://github.com/homeassistant-ai/ha-mcp) into your HA config's `custom_components/` directory. Restart Home Assistant, then add the integration as described above.
 
+### Using it next to the app, Docker or another server
+
+Install the component there too. Without it, HA-MCP can do much less, and running it that way no longer gets new features or fixes. Add its **HA-MCP File & YAML Tools** entry, not **HA-MCP Server**.
+
+If an external server says the component is starting after a Home Assistant restart, try again within 60 seconds. If it reports a component of another version, update the integration in the Marketplace. See [component compatibility](agents/custom-component.md#compatibility) for details.
+
+When the server runs as the HA-MCP app, `ha_manage_app` reaches another app's web UI through Ingress only with the component: Supervisor opens Ingress sessions for Home Assistant, not for apps. Without it, the call returns the installation hint; an app's own exposed port (`port`) still works.
+
+A server that runs outside Home Assistant (the app, Docker or pip) needs the component of its own release for these tools. After a server update, update HA-MCP in the Marketplace and restart Home Assistant; until then they return an error that says so. The in-process server always runs the release its component ships with.
+
 ### Do I also need to enable feature flags?
 
 Yes. The component is required, but the tools are also gated by feature flags for safety:
@@ -774,7 +784,7 @@ one.
 
 **No.** The custom component's **HA-MCP Server** entry runs the whole ha-mcp server inside Home Assistant and is completely independent of the Home Assistant app. For remote access it registers its own built-in Home Assistant webhook, so you do not need the separate Webhook Proxy app either.
 
-The app remains a fully supported alternative on Home Assistant OS and Supervised. Pick whichever install you prefer. You never need to run both.
+The app remains a supported alternative on Home Assistant OS and Supervised, [together with the component](#using-it-next-to-the-app-docker-or-another-server). Pick whichever install you prefer. You never need to run both.
 
 ---
 
@@ -789,6 +799,10 @@ The app remains a fully supported alternative on Home Assistant OS and Supervise
 | `ENABLE_SNAPSHOT_ACTIONS` | Allow full HA snapshot actions through `ha_manage_backup`; deletion also requires `ENABLE_SNAPSHOT_DELETE`. `false` blocks listing too | `true` | No |
 | `BACKUP_READ_ONLY` | Allow backup reads and block manual create, restore, delete and backup settings changes through `ha_manage_backup` | `false` | No |
 | `HA_MCP_DISABLE_SETTINGS_UI` | Set to `1` to skip the localhost settings-page sidecar that stdio installs spawn by default ([details](#how-do-i-open-the-ha-mcp-settings-page)) | - | No |
+
+### Several Home Assistant instances at once
+
+Connecting your assistant to more than one Home Assistant? Give each server its own number, so the assistant can tell their tools apart. Set it on the settings page, or with `HAMCP_INSTANCE_IDENTIFIER` as a digit from `0` to `9`. With `0`, for example, `ha_get_overview` becomes `ha0_get_overview`. `PINNED_TOOLS`, `DISABLED_TOOLS` and saved tool settings keep the plain `ha_*` names; a numbered name is accepted there and stored without the number. A restart is required.
 
 ### Backup permissions
 
@@ -821,6 +835,33 @@ covered. Human backup actions in the settings page remain available. App
 saves require a restart; other installations apply saved overrides
 immediately. An explicitly set environment variable locks its setting in the
 UI. Disabling snapshot actions takes precedence over read-only listing.
+
+### Template helper backups
+
+Template helper edit backups capture persisted options through the HA-MCP custom component, using either its Server entry or File & YAML Tools entry. Helper edits, generic integration options edits, and deletion capture the stable config-entry identity and entity ID/name mapping. Capture refuses degraded secret scrubbing. Restoring an existing helper requires a fresh safety backup, removes optional settings absent from the snapshot, and verifies persisted options.
+
+For Template backup listing and bulk deletion, filter by the config-entry ID returned as `entity_id` by capture. Capture accepts an entity alias; the history filters use the stable config-entry ID. Recreation reports its replacement config-entry ID and saved entity mapping separately.
+
+If the original entry has been deleted, restore recreates the helper and reports its new config-entry ID. The saved entity ID and custom name are restored when available; an occupied entity ID is refused before creation. Older snapshots without entity metadata cannot preserve renamed entity IDs. If a collision or verification failure occurs after creation, the new helper and source backup are retained and the result reports the new entry for inspection. Other entity/device registry settings are not restored. Helper and integration edits through the same server wait until restore finishes; other Home Assistant clients are outside this coordination. Failed or uncertain restores report their outcome and safe refusal reasons; inspect the current helper before retrying.
+
+### Zigbee, Z-Wave and Matter network data
+
+Use `ha_get_system_health(include=["zha_network"])` for signal readings or
+`include=["zha_network_full"]` for complete device records. With `ha_mcp_tools`,
+the ZHA, Z-Wave (`zwave_network`) and Matter (`matter_network`) sections show
+the first enabled, non-ignored config entry as Home Assistant lists it, and read
+the radio only while that entry is loaded. An entry that is not loaded comes
+back with Home Assistant's state and reason. A home without such an entry
+(including a Zigbee2MQTT-only setup) gets an empty section. Without the
+component, the sections read Home Assistant's WebSocket API directly, and the
+ZHA section says that its entry is not checked.
+
+Z-Wave configuration values can be read through `ha_manage_radio` with
+`command="zwave_js/get_config_parameters"` or
+`command="zwave_js/get_raw_config_parameter"`, even when their configuration
+entities are disabled or absent. The first reads the Z-Wave JS cache; the
+second asks the device for one full root parameter.
+See [parameter reads, freshness, and examples](zwave-parameter-reads.md).
 
 ### Entity visibility filter (opt-in)
 

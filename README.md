@@ -63,6 +63,14 @@ You keep using the AI app you already know. HA-MCP gives it the tools to work wi
 
 The **HA-MCP integration** runs the full server inside Home Assistant, on every installation type. You need **Home Assistant 2026.12.1 or newer** and an **administrator account**. Rather not start with your own home? [Try it in a test environment](docs/test-environment.md) first.
 
+The **Setup Wizard** walks you through it for your AI app: Claude, ChatGPT, Gemini CLI, Open WebUI, VS Code, Cursor and more.
+
+<p>
+<a href="https://homeassistant-ai.github.io/ha-mcp/setup/?method=ha-component"><img src="https://img.shields.io/badge/Open_Setup_Wizard-4A90D9?style=for-the-badge" alt="Open Setup Wizard" height="40"></a>
+</p>
+
+Or follow the three steps here:
+
 1. **Install and restart.** [Open HA-MCP in the Marketplace](https://my.home-assistant.io/redirect/marketplace_repository/?owner=homeassistant-ai&repository=ha-mcp&category=integration), select **Install**, then restart Home Assistant. Already reading this in the Marketplace? Select **Install** right there.
 2. **Add HA-MCP Server and follow the prompts.** Go to **Settings → Devices & Services → Add Integration**, search for **HA-MCP** and choose **HA-MCP Server**. The form first asks for an access token, a kind of password for programs, and explains how to create one. It also asks how your AI app may connect. Both ways start disabled, so pick at least one:
    - **Network access: Local network** for an app on a device in your home network.
@@ -89,11 +97,11 @@ The **HA-MCP integration** runs the full server inside Home Assistant, on every 
 - **Settings panel:** while the server runs, an admin-only **HA-MCP** panel appears in the Home Assistant sidebar for managing tools, feature flags, backups, and themes. You can export and import your settings there to [move between the mirror and catalog installations](docs/FAQ.md#do-i-need-to-move-from-homeassistant-aiha-mcp-integration-to-the-catalog-listing) or [from the app, Docker or a standalone server](docs/FAQ.md#can-i-move-my-settings-between-the-app-docker-standalone-and-the-in-process-server).
 - **Manual install (no Marketplace):** copy `custom_components/ha_mcp_tools/` from this repository into your Home Assistant `config/custom_components/` directory, then restart and add the integration as above.
 
-The component's second entry type, the **File & YAML services entry** (**HA-MCP File & YAML Tools**), is only needed if you enable ha-mcp's opt-in file and YAML editing tools (feature flags, off by default) — skip it otherwise; you can add it later at any time. It works with any server type (in-process, app, Docker, or stdio).
+The component's second entry type, the **File & YAML services entry** (**HA-MCP File & YAML Tools**), is only needed here if you enable ha-mcp's opt-in file and YAML editing tools (feature flags, off by default) — skip it otherwise; you can add it later at any time.
 
 </details>
 
-[Full in-process server documentation →](docs/in-process-server.md) · [Setup Wizard for client-specific config →](https://homeassistant-ai.github.io/ha-mcp/setup/)
+[Full in-process server documentation →](docs/in-process-server.md)
 
 <details>
 <summary><b>Supported setups: one server, several clients, simultaneous edits</b></summary>
@@ -107,6 +115,19 @@ The component's second entry type, the **File & YAML services entry** (**HA-MCP 
 ### Other installation methods
 
 Using the integration? Skip this section. Run only one HA-MCP server per Home Assistant.
+
+> **Install the integration here too.** It is highly recommended for the app, Docker and every other server: without it, HA-MCP can do much less, and running it that way no longer gets new features or fixes. Next to one of these servers, add its **HA-MCP File & YAML Tools** entry, not **HA-MCP Server**.
+
+<details>
+<summary><b>🔌 Add the integration to an app, Docker or other server</b></summary>
+
+1. [Install HA-MCP from the Marketplace](https://my.home-assistant.io/redirect/marketplace_repository/?owner=homeassistant-ai&repository=ha-mcp&category=integration) and restart Home Assistant.
+2. Go to **Settings → Devices & Services → Add Integration**, search for **HA-MCP** and choose **HA-MCP File & YAML Tools**.
+3. Keep the server and the integration on the same version. After a server update, update HA-MCP in the Marketplace too and restart Home Assistant.
+
+The entry does not turn on the file and YAML tools by itself. They stay off until you enable these [beta features](docs/beta.md). [More about the integration next to another server →](docs/FAQ.md#custom-component-ha_mcp_tools)
+
+</details>
 
 <details>
 <summary><b>🏠 Home Assistant app (add-on)</b></summary>
@@ -141,12 +162,6 @@ Running the server on the same machine as your AI client? Unless another machine
 
 </details>
 
-### Server configuration
-
-| Setting | Default | Description |
-|---------|---------|-------------|
-| `HAMCP_INSTANCE_IDENTIFIER` | empty | Optional digit `0`-`9`. When set, exposed tool names change from `ha_<name>` to `ha<digit>_<name>` (for example `ha0_get_overview`) so several Home Assistant instances can stay connected. `PINNED_TOOLS`, `DISABLED_TOOLS`, and saved tool settings use the canonical `ha_*` names. An exposed `ha<digit>_*` name is accepted and stored as that canonical name. Also editable in the web settings UI. Restart required. |
-
 <details>
 <summary><b>🌐 Remote access (Nabu Casa / Webhook Proxy app / OpenAI Tunnel)</b></summary>
 
@@ -170,13 +185,17 @@ For other remote access methods (Cloudflare Tunnel, custom reverse proxy), see t
 
 </details>
 
-### 🧙 Setup Wizard for 15+ clients
+### Settings
 
-**Claude Code, Gemini CLI, ChatGPT, Open WebUI, VSCode, Cursor, and more.**
+HA-MCP has its own settings page. There you choose which tools your assistant may use, turn on Read Only Mode, tool approvals and beta features, and manage automatic backups. Where you find it depends on the installation:
 
-<p>
-<a href="https://homeassistant-ai.github.io/ha-mcp/setup/"><img src="https://img.shields.io/badge/Open_Setup_Wizard-4A90D9?style=for-the-badge" alt="Open Setup Wizard" height="40"></a>
-</p>
+| Installation | Settings page | More settings |
+|---|---|---|
+| **Integration** | **HA-MCP** in the Home Assistant sidebar (administrators only) | **Settings → Devices & Services → HA-MCP → HA-MCP Server → Configure**: network and remote access, sign-in, connect URLs |
+| **App (add-on)** | **Open Web UI** on the app's page | The app's **Configuration** tab |
+| **Docker or PyPI** | Your MCP URL with `/settings` at the end | Environment variables |
+
+More in the [FAQ](docs/FAQ.md#how-do-i-open-the-ha-mcp-settings-page).
 
 Having issues? Check the **[FAQ & Troubleshooting](https://homeassistant-ai.github.io/ha-mcp/faq/)**
 
@@ -214,12 +233,6 @@ Do not connect to my real Home Assistant.
 | **📊 Monitor** | History, statistics, camera snapshots and image entities, automation traces, ZHA devices |
 | **💾 System** | Backup/restore, updates, apps, device registry |
 | **🔒 Safety** | Read Only Mode toggle, per-tool enable/disable, tool security policies (user approval), automatic edit backups |
-
-Template helper edit backups capture persisted options through the HA-MCP custom component, using either its Server entry or File & YAML Tools entry. Helper edits, generic integration options edits, and deletion capture the stable config-entry identity and entity ID/name mapping. Capture refuses degraded secret scrubbing. Restoring an existing helper requires a fresh safety backup, removes optional settings absent from the snapshot, and verifies persisted options.
-
-For Template backup listing and bulk deletion, filter by the config-entry ID returned as `entity_id` by capture. Capture accepts an entity alias; the history filters use the stable config-entry ID. Recreation reports its replacement config-entry ID and saved entity mapping separately.
-
-If the original entry has been deleted, restore recreates the helper and reports its new config-entry ID. The saved entity ID and custom name are restored when available; an occupied entity ID is refused before creation. Older snapshots without entity metadata cannot preserve renamed entity IDs. If a collision or verification failure occurs after creation, the new helper and source backup are retained and the result reports the new entry for inspection. Other entity/device registry settings are not restored. Helper and integration edits through the same server wait until restore finishes; other Home Assistant clients are outside this coordination. Failed or uncertain restores report their outcome and safe refusal reasons; inspect the current helper before retrying.
 
 <details>
 <!-- TOOLS_TABLE_START -->
@@ -261,33 +274,6 @@ If the original entry has been deleted, restore recreates the helper and reports
 <!-- TOOLS_TABLE_END -->
 </details>
 
-When calling a service with `ha_call_service`, pass its domain and service name
-separately, for example `domain="light"` and `service="turn_on"`. Use the exact
-lowercase names returned by `ha_list_services`, including any hyphens.
-
-Strict best-practices mode, on by default, blocks `ha_call_service`,
-`ha_manage_pipeline` and the config write tools until the agent reads
-`ha_get_skill_guide` and passes the key it finds there as `BestPracticeKey`. The
-settings page lists these tools under **Strict best-practices mode**; untick one
-to use it without the key.
-
-Use `ha_get_system_health(include=["zha_network"])` for signal readings or
-`include=["zha_network_full"]` for complete device records. With `ha_mcp_tools`,
-the ZHA, Z-Wave (`zwave_network`) and Matter (`matter_network`) sections show
-the first enabled, non-ignored config entry as Home Assistant lists it, and read
-the radio only while that entry is loaded. An entry that is not loaded comes
-back with Home Assistant's state and reason. A home without such an entry
-(including a Zigbee2MQTT-only setup) gets an empty section. Without the
-component, the sections read Home Assistant's WebSocket API directly, and the
-ZHA section says that its entry is not checked.
-
-Z-Wave configuration values can be read through `ha_manage_radio` with
-`command="zwave_js/get_config_parameters"` or
-`command="zwave_js/get_raw_config_parameter"`, even when their configuration
-entities are disabled or absent. The first reads the Z-Wave JS cache; the
-second asks the device for one full root parameter.
-See [parameter reads, freshness, and examples](docs/zwave-parameter-reads.md).
-
 ---
 
 ## 🆚 ha-mcp vs. Home Assistant's built-in MCP Server
@@ -310,144 +296,21 @@ ha-mcp is a standalone server built for **configuring, building, and debugging**
 
 ---
 
-## 🔌 Custom Component (ha_mcp_tools) — File & YAML Services
+## 🧠 Built-in Best Practices
 
-The **HA-MCP integration** also powers a set of privileged tools that standard Home Assistant APIs can't provide: file system access and YAML config editing. (The same component runs the full server in-process — that's the recommended install, see **Get Started** above.) Its **File & YAML services entry** (**HA-MCP File & YAML Tools**) enables the tools below.
+HA-MCP brings the [Home Assistant Agent Skills](https://github.com/homeassistant-ai/skills) with it: guidance that teaches your assistant to prefer native options over templates, pick the right helper and choose the right automation mode. There is nothing to install.
 
-If an external server says the component is starting after a Home Assistant restart, try again within 60 seconds. If it reports a component of another version, update the integration in the Marketplace. See [component compatibility](docs/agents/custom-component.md#compatibility) for details.
-
-**Tools that require the component:**
-
-| Tool | Description |
-|------|-------------|
-| `ha_config_set_yaml` *(beta)* | Safely add, replace, or remove top-level YAML keys in `configuration.yaml` and package files (automatic backup, validation, and config check) |
-| `ha_list_files` *(beta)* | List files in allowed directories |
-| `ha_read_file` *(beta)* | Read files from allowed paths (config YAML, logs, and allowed directories) |
-| `ha_write_file` *(beta)* | Write files to allowed directories |
-| `ha_delete_file` *(beta)* | Delete files from allowed directories |
-
-`ha_call_assist` and template helper edit backups and restores also require the component, using either its Server entry or File & YAML Tools entry. These tools return an error with installation instructions if the component is missing.
-
-When the server runs as the HA-MCP app, `ha_manage_app` reaches another app's web UI through Ingress only with the component: Supervisor opens Ingress sessions for Home Assistant, not for apps. Without it, the call returns the installation hint; an app's own exposed port (`port`) still works.
-
-A server that runs outside Home Assistant (the app, Docker or pip) needs the component of its own release for these tools. After a server update, update HA-MCP in the Marketplace and restart Home Assistant; until then they return an error that says so. The in-process server always runs the release its component ships with.
-
-These tools also require beta feature flags. See **[Beta Features](docs/beta.md)** for how to enable them — including the `ENABLE_BETA_FEATURES` master flag, which must be on before the filesystem/YAML sub-flags take effect.
-
-### Install
-
-Install the **HA-MCP File & YAML Tools** entry from the same **HA-MCP integration**:
-
-[![Open your Home Assistant instance and open a repository in the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=homeassistant-ai&repository=ha-mcp&category=integration)
-
-Requires **Home Assistant 2026.12.1 or newer**; see [compatibility details](docs/in-process-server.md#requirements) for manual installs. Open **Marketplace**, accept the first-run warning, search for **HA-MCP**, and **Install**. The main repository is in the default catalog. Or copy `custom_components/ha_mcp_tools/` from this repository into your HA `config/custom_components/` directory.
-
-After installing, restart Home Assistant, then open **Settings** > **Devices & Services** > **Add Integration**, search for **HA-MCP**, and add the **HA-MCP File & YAML Tools** entry.
-
-To run the full ha-mcp server in-process through this same component, see **Get Started** above and the [full in-process server documentation →](docs/in-process-server.md).
+Your assistant reads them with the `ha_get_skill_guide` tool. By default, tools that change your configuration stay blocked until it has done so. The settings page lists them under **Strict best-practices mode**. Apps that support MCP resources can also read the skills as `skill://` resources.
 
 ---
 
-## 🧠 Better Results with Agent Skills
+## 🔍 Smaller or Local LLMs
 
-This server gives your AI agent tools to control Home Assistant. For better configurations, pair it with [Home Assistant Agent Skills](https://github.com/homeassistant-ai/skills) — domain knowledge that teaches the agent Home Assistant best practices.
+If a smaller or local model (Ollama, for example) can't see the tools or your Home Assistant, it may be struggling with the whole tool list at once. Turn on **tool search** on the settings page, and raise the model's context window above its default.
 
-An MCP server can create automations, helpers, and dashboards, but it has no opinion on *how* to structure them. Without domain knowledge, agents tend to over-rely on templates, pick the wrong helper type, or produce automations that are hard to maintain. The skills fill that gap: native constructs over Jinja2 workarounds, correct helper selection, safe refactoring workflows, and proper use of automation modes.
-
-### Bundled Skills (built-in)
-
-Skills from `homeassistant-ai/skills` are bundled and served as [MCP resources](https://modelcontextprotocol.io/docs/concepts/resources) via `skill://` URIs. Any MCP client that supports resources can discover them automatically — no manual installation needed. Clients that support the MCP [Skills extension](https://modelcontextprotocol.io/community/working-groups/skills-over-mcp) (protocol `2026-07-28`) can also list and fetch them with `skills/list` and `skills/get`. For tool-only clients (claude.ai, etc.), the best-practices skill is reachable through the `ha_get_skill_guide` tool: call it with no arguments to read `SKILL.md`, or with `file` set to a path `SKILL.md` links to read that reference file. Resources are not auto-injected into context — clients must explicitly request them, so idle context cost is just the metadata listing.
-
-`ha_get_skill_guide` is a mandatory tool: the catalog always exposes it (it can't be disabled) so tool-only clients never see a silently missing skill surface.
-
-Skills can still be installed manually for clients that prefer local skill files — see the [skills repo](https://github.com/homeassistant-ai/skills) for instructions.
+[Tool search, a separate tool list per app, and read-only connections →](docs/tool-discovery.md)
 
 ---
-
-## 🔍 Tool Discovery for AI Agents
-
-By default, the full tool catalog (~85 tools) is listed to the client through the standard MCP `tools/list` response. Clients with deferred / on-demand tool loading (claude.ai, Claude Desktop, Claude Code) handle that fine — tools are pulled into context only when needed, so idle context cost is near-zero.
-
-For setups *without* deferred tool support — models like Claude Haiku, Gemini, OpenAI-compatible local models and smaller open-weights models, or clients that inline all tool schemas regardless of model (e.g. GitHub Copilot CLI) — listing the full tool catalog up front adds a lot of idle context and can overwhelm smaller models. To address that, the server ships with a **search-based discovery mode** built on top of FastMCP's BM25 search transform.
-
-### Smaller or local LLMs (Ollama, etc.)
-
-If your model can't see the tools or your Home Assistant, it may be getting handed the whole tool catalog at once and struggling with it. It's recommended to try the following to see if it helps:
-
-- **Enable tool search** (`ENABLE_TOOL_SEARCH=true`, or the app option below). Instead of listing every tool up front, the server defers the catalog behind a search interface so the model pulls in only the tools it needs, when it needs them.
-- **Raise the model's context window above the default.** Local runtimes ship with small defaults (Ollama's `num_ctx` is one example) that can't hold a large tool set plus the conversation — increase it well beyond the default.
-
-### Enable search-based discovery
-
-Set ENABLE_TOOL_SEARCH=true (or toggle the option in the HA app). The full catalog is replaced in the tool list with four entry points plus a small set of always-visible "pinned" tools (ha_search, ha_get_overview, ha_report_issue, etc.). All tools remain callable directly by name once discovered:
-
-| Tool | Purpose |
-|------|---------|
-| `ha_search_tools` | BM25 English-keyword search across all tools, pinned ones included. A hidden tool comes back compact: name, one-line description (the docstring's first paragraph), a one-line `params` list (types, enum values, required) and the proxy that executes it. `ha_search_tools(tools=[...])` returns the full definition (description, input schema and annotations) of the named tools, the second hop before a call. A pinned tool returns a name-only stub (`pinned: true`) pointing back at the tool list, and does not use up a result slot. |
-| `ha_call_read_tool` | Execute a `readOnlyHint` tool by name. Safe — clients can auto-approve. |
-| `ha_call_write_tool` | Execute a write tool that creates or updates data. |
-| `ha_call_delete_tool` | Execute a tool that removes / deletes data. |
-
-The proxy split lets MCP clients apply different permission policies per category (e.g. auto-approve reads, prompt for writes, confirm deletes) without parsing tool docstrings.
-
-A `ha_manage_*` tool combines several operations, so it is reachable from more than one proxy: `ha_call_write_tool` and `ha_call_delete_tool` run the whole tool, while `ha_call_read_tool` runs only the read actions Read Only Mode approves (the same per-call verdict), so a manage tool with no approved read actions is not reachable there. Search results list each proxy the tool can be reached through. In Read Only Mode only `ha_call_read_tool` is listed; the other two still answer a client that holds them in a cached tool list, and any write they carry gets the Read Only Mode error rather than `Unknown tool`.
-
-| Setting | Default | Description |
-|---------|---------|-------------|
-| `ENABLE_TOOL_SEARCH` | `false` | Replace full tool catalog with search-based discovery (tools deferred behind on-demand search). |
-| `TOOL_SEARCH_MAX_RESULTS` | `5` | Max hidden tools returned per `ha_search_tools` call (range 2–10); a pinned tool that ranks inside that top count is added as a name-only stub on top of it. |
-| `PINNED_TOOLS` | empty | Comma-separated canonical `ha_*` tool names to keep always visible. The web settings UI is the primary way to manage this. An exposed `ha<digit>_*` name is accepted and stored as the canonical name. |
-
-### When to enable
-
-- **Claude Haiku, OpenAI-compatible local models, Gemini, or any model without native deferred tool support** — large idle-context savings. The same applies to clients that inline all tool schemas regardless of model (e.g. GitHub Copilot CLI, even when running Claude Sonnet/Opus).
-- MCP clients that cap total tool count (some cap at 100) — surfaces a minimal set (~10 tools) instead of 85.
-- **Cost-sensitive deployments** — fewer idle tokens per turn.
-
-Leave it off in clients with deferred tool loading (claude.ai, Claude Desktop, Claude Code); the full catalog has no idle cost there, direct calls skip the search step, and the client's built-in tool search is the better choice — there is no benefit to running ha-mcp's on top of it. Whether tools are deferred depends on the client and model combination: the same model can behave differently per client — GitHub Copilot CLI running Claude Sonnet/Opus inlines the full catalog and still benefits from tool search here. Some Codex models and ChatGPT include deferred tools too — check your client/model directly to confirm its features so you don't leave this enabled unnecessarily.
-
-> 🔄 **Refresh your client's tool list after changing this (or any) setting.** Toggling `ENABLE_TOOL_SEARCH` (or changing pinned/disabled tools, Read Only Mode, etc.) changes the tools the server exposes, but your AI client keeps serving its **cached** tool list until it re-fetches. Restarting the app or Home Assistant does **not** refresh the client — reconnect or refresh the MCP server in your client (e.g. in ChatGPT open **Settings**, then the plugin settings, select the connector and click **Refresh tools**; disconnect and reconnect a Claude Desktop custom connector; refresh the tools list of a claude.ai connector; or quit and reopen Claude Desktop for a server in `claude_desktop_config.json`), then start a new conversation. If you skip this, newly enabled tools won't appear in the client at all, and tools the server no longer exposes still show as available but fail when called (`Unknown tool`, or the Read Only Mode error for a write tool that mode hides). ChatGPT sometimes keeps serving the stale list even after the connector is removed and re-added under the same name — if tools are still missing after a refresh, delete the connector and create a new one with a **different name**. The [FAQ](https://homeassistant-ai.github.io/ha-mcp/faq/#chatgpt-stale-tools) has the full steps.
-
-For the HA app, the same option is documented in [`homeassistant-addon/DOCS.md`](homeassistant-addon/DOCS.md#enable_tool_search) along with the in-app settings UI for fine-grained tool enable/disable/pin.
-
-### Per-URL tool catalog
-
-`ENABLE_TOOL_SEARCH` defaults to off, and it sets the catalog of the main endpoint only. When several clients share one server, give each the URL for the catalog it needs: a client with built-in tool search keeps the full list, a small-context client gets the search tools. The suffixes are fixed overrides that ignore `ENABLE_TOOL_SEARCH`:
-
-```text
-Main endpoint (follows ENABLE_TOOL_SEARCH):  https://example.com/private_your_secret
-Always the full catalog:                     https://example.com/private_your_secret/catalog/full
-Always the search tools:                     https://example.com/private_your_secret/catalog/search
-Read-only, search tools:                     https://example.com/private_your_secret/readonly/catalog/search
-```
-
-Each URL keeps its catalog for the life of the connection, so a client picks its catalog only by the URL it is given. Reconnect the client after changing its URL so it refreshes its tool list. Home Assistant webhook URLs accept the same suffixes, alone or after `/readonly`: `https://your-ha.example/api/webhook/<webhook-id>/catalog/search`. This needs an embedded integration or Webhook Proxy app (add-on) release that serves them, with a matching MCP server; an older one returns 404 for a suffixed URL. Stdio runs one client per server process, so set `ENABLE_TOOL_SEARCH` in that client's server environment instead.
-
----
-
-### Read-only HTTP connections
-
-Append `/readonly` to the server's HTTP MCP endpoint to restrict that connection
-to the existing Read Only Mode while other clients keep normal access:
-
-```text
-Normal:     https://example.com/private_your_secret
-Read-only:  https://example.com/private_your_secret/readonly
-```
-
-OAuth and OIDC connections use the same login/provider: for example,
-`https://example.com/mcp/readonly`. No additional secret or server is required.
-Read-only connections hide write tools and block write calls, including calls
-through cached tools or search proxies. The global Read Only Mode setting still
-restricts both endpoints when enabled. Reconnect the client after changing its URL
-so it refreshes its tool list.
-
-This is a connection mode for automated agents, not a separate permission on the
-credential: the same credentials still work at the normal endpoint. Home Assistant
-webhook URLs also accept the suffix:
-`https://your-ha.example/api/webhook/<webhook-id>/readonly`. This requires the
-updated embedded integration or Webhook Proxy dev app (add-on), together with
-the updated MCP server.
 
 ## 🧪 Dev Channel
 
