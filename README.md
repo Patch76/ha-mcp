@@ -33,7 +33,7 @@
 <!-- How this page is built. Please keep it friendly, inviting and simple.
 Top: one paragraph each for the key sentence, the explanation, the main button and the second way.
 Sections: a heading, one or two plain sentences, then the content. Details go into a collapsed block, long ones into docs/.
-Every main section starts after a horizontal line. A sentence above a button says what the button is for. -->
+The integration always comes before other ways to install. Every main section starts after a horizontal line. A sentence above a button says what the button is for. -->
 
 ---
 
@@ -69,23 +69,23 @@ You keep using the AI app you already know. HA-MCP gives it the tools to work wi
 
 The **HA-MCP integration** runs the full server inside Home Assistant, on every installation type. You need **Home Assistant 2026.12.1 or newer** and an **administrator account**. You can also [try it in a test environment](docs/test-environment.md) first.
 
+Start with this button, then follow the three steps:
+
 <p>
 <a href="https://my.home-assistant.io/redirect/marketplace_repository/?owner=homeassistant-ai&amp;repository=ha-mcp&amp;category=integration"><img src="https://my.home-assistant.io/badges/marketplace_repository.svg" alt="Open HA-MCP in the Home Assistant Marketplace" height="40"></a>
 </p>
-
-The **Setup Wizard** shows the steps for your AI app: Claude, ChatGPT, Gemini CLI, Open WebUI, VS Code, Cursor and more.
-
-<p>
-<a href="https://homeassistant-ai.github.io/ha-mcp/setup/?method=ha-component"><img src="https://img.shields.io/badge/Open_Setup_Wizard-4A90D9?style=for-the-badge" alt="Open Setup Wizard" height="40"></a>
-</p>
-
-Or follow the three steps here:
 
 1. **Install and restart.** [Open HA-MCP in the Marketplace](https://my.home-assistant.io/redirect/marketplace_repository/?owner=homeassistant-ai&repository=ha-mcp&category=integration), select **Install**, then restart Home Assistant. Already reading this in the Marketplace? Select **Install** right there.
 2. **Add HA-MCP Server and follow the prompts.** Go to **Settings → Devices & Services → Add Integration**, search for **HA-MCP** and choose **HA-MCP Server**. The form first asks for an access token, a kind of password for programs, and explains how to create one. It also asks how your AI app may connect. Both ways start disabled, so pick at least one:
    - **Network access: Local network** for an app on a device in your home network.
    - **Remote access through Home Assistant** for an app that connects over the internet, such as claude.ai or ChatGPT. **Secret URL** is the simplest choice. This needs Nabu Casa (a paid subscription) or another way to reach your Home Assistant from outside.
 3. **Connect your AI app.** Copy the connect URL from the entry's **Configure** screen and treat it like a password. For an app at home, take the one marked **(direct access)**. For remote access, take the `https://` one with the address you use away from home. With your own domain instead of Nabu Casa, first enter it there under **External URL**, save, and open the screen again. The [Setup Wizard](https://homeassistant-ai.github.io/ha-mcp/setup/?method=ha-component) shows where to paste it. Then ask your assistant: *"Can you see my Home Assistant?"*
+
+Prefer to be guided? The **Setup Wizard** shows these steps for your AI app: Claude, ChatGPT, Gemini CLI, Open WebUI, VS Code, Cursor and more.
+
+<p>
+<a href="https://homeassistant-ai.github.io/ha-mcp/setup/?method=ha-component"><img src="https://img.shields.io/badge/Open_Setup_Wizard-4A90D9?style=for-the-badge" alt="Open Setup Wizard" height="40"></a>
+</p>
 
 <details>
 <summary><b>Installation details: safer account, connect URLs, versions, manual install</b></summary>
@@ -293,7 +293,7 @@ Home Assistant has its own [MCP server](https://www.home-assistant.io/integratio
 | Control devices and read their states | Yes | Yes |
 | Reach devices you have not exposed to Assist | Only with an administrator account | Yes |
 | Read logs and automation traces | Yes | Yes |
-| Look up past states and values | Only for number sensors, such as temperature | Yes |
+| Look up past states and values | Only long-term statistics, for example of temperature sensors | Yes |
 | Organize areas, floors, labels, devices and entities | Yes | Yes |
 | Add integrations and fix repair issues | Yes | Yes |
 | Create and edit automations, scripts and scenes | No, only read and run them | Yes |
