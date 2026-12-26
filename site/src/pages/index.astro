@@ -34,16 +34,16 @@ const withBase = (path: string) => {
         HA-MCP connects your AI assistant to Home Assistant. Say what you want in plain words, and Claude,
         ChatGPT or another assistant builds, changes and troubleshoots your smart home for you.
       </p>
-      <a href="https://my.home-assistant.io/redirect/marketplace_repository/?owner=homeassistant-ai&repository=ha-mcp&category=integration" target="_blank" rel="noopener noreferrer" class="inline-block fade-up fade-up-delay-1" title="Install the HA-MCP custom component via the Marketplace — preferred install">
-        <img src="https://my.home-assistant.io/badges/marketplace_repository.svg" alt="Install the HA-MCP custom component via the Marketplace (preferred install)" height="40" />
-      </a>
-      <p class="text-[var(--text-secondary)] mt-6 mb-4 fade-up fade-up-delay-1">Other ways to install, and setup steps for your AI app:</p>
-      <div class="flex flex-wrap items-center justify-center gap-4 fade-up fade-up-delay-1">
-        <a href={withBase('/setup')} class="px-7 py-3 bg-brand hover:bg-brand-light text-surface-0 font-semibold rounded-xl transition-colors brand-glow">
+      <div class="fade-up fade-up-delay-1">
+        <a href="https://my.home-assistant.io/redirect/marketplace_repository/?owner=homeassistant-ai&repository=ha-mcp&category=integration" target="_blank" rel="noopener noreferrer" class="inline-block" title="Install the HA-MCP custom component via the Marketplace — preferred install">
+          <img src="https://my.home-assistant.io/badges/marketplace_repository.svg" alt="Install the HA-MCP custom component via the Marketplace (preferred install)" height="40" />
+        </a>
+        <p class="text-[var(--text-secondary)] mt-6 mb-4">Other ways to install, and setup steps for your AI app:</p>
+        <a href={withBase('/setup')} class="inline-block px-7 py-3 bg-brand hover:bg-brand-light text-surface-0 font-semibold rounded-xl transition-colors brand-glow">
           Open Setup Wizard
         </a>
+        <p class="mt-6"><a href="https://github.com/homeassistant-ai/ha-mcp" class="text-brand hover:underline">View on GitHub</a></p>
       </div>
-      <p class="mt-6 fade-up fade-up-delay-1"><a href="https://github.com/homeassistant-ai/ha-mcp" class="text-brand hover:underline">View on GitHub</a></p>
     </header>
 
     <!-- Demo -->

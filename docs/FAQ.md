@@ -22,7 +22,7 @@ If you run the app, you don't also need `uvx`: that would start a second, separa
 
 | Feature | Built-in HA MCP | ha-mcp |
 |---------|-----------------|--------|
-| Tools | Two sets: Device control and Home Assistant (administrators only) | 85 comprehensive tools |
+| Tools | Two sets: Device control, and Home Assistant for administrators | 85 comprehensive tools |
 | Focus | Controlling, checking and organizing your home | Full system administration |
 | Automations | Read, run and trace | Create, edit, debug, trace |
 | Dashboards | Energy settings only | Full dashboard management |
