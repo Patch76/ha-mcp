@@ -631,13 +631,14 @@ nohup uvx --python 3.14 --from ha-mcp@latest ha-mcp-web &gt; /dev/null 2&gt;&amp
               </tbody>
             </table>
           </div>
+          <p class="text-slate-300 mt-3"><code class="bg-slate-800 px-1 rounded">ENABLE_BETA_FEATURES=true</code> must be on as well, otherwise neither flag has an effect. You can also switch all of them on the <a href="#tool-settings-page" class="text-blue-400 hover:underline">settings page</a>.</p>
           <p class="text-slate-400 text-sm mt-3">The component itself is installed through the Marketplace &mdash; search for <strong>HA-MCP</strong> in the catalog (no feature flag required). An AI agent can drive that install with the generic store tools; then add the <strong class="text-white">HA-MCP File &amp; YAML Tools</strong> entry from <strong class="text-white">Settings &gt; Devices &amp; Services &gt; Add Integration</strong>.</p>
         </div>
 
         <div class="faq-item">
           <h3 class="text-lg font-medium text-white mb-2">Do I still need the app or the webhook proxy if I use the custom component?</h3>
           <p class="text-slate-300"><strong class="text-green-400">No.</strong> The custom component's <strong class="text-white">HA-MCP Server</strong> entry runs the whole ha-mcp server inside Home Assistant and is completely independent of the Home Assistant app. For remote access it registers its own built-in Home Assistant webhook, so you do not need the separate Webhook Proxy app either.</p>
-          <p class="text-slate-400 text-sm mt-2">The app remains a fully supported alternative on Home Assistant OS and Supervised &mdash; pick whichever install you prefer; you never need to run both.</p>
+          <p class="text-slate-400 text-sm mt-2">The app remains a supported alternative on Home Assistant OS and Supervised, together with the component: add its HA-MCP File &amp; YAML Tools entry there. Without it, HA-MCP can do much less. Pick whichever install you prefer; you never need to run both.</p>
         </div>
       </div>
     </section>

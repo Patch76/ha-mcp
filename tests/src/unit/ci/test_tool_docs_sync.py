@@ -130,7 +130,7 @@ class TestToolDocsSync:
                 "'python scripts/extract_tools.py' to regenerate."
             )
         stated = {REPO_ROOT / relative for relative in tool_count_sites.COUNT_SITES}
-        assert stated <= written.keys()
+        assert stated | {extract_tools.README_PATH} <= written.keys()
 
     def test_one_more_tool_changes_every_stated_count(self) -> None:
         count = len(_tools())

@@ -116,7 +116,7 @@ The component's second entry type, the **File & YAML services entry** (**HA-MCP 
 
 Using the integration? Skip this section. Run only one HA-MCP server per Home Assistant.
 
-> **Install the integration here too.** It is highly recommended for the app, Docker and every other server: without it, HA-MCP can do much less, and running it that way no longer gets new features or fixes. Next to one of these servers, add its **HA-MCP File & YAML Tools** entry, not **HA-MCP Server**.
+> **Install the integration here too.** It is highly recommended for the app, Docker and every other server: without it, HA-MCP can do much less, and what it can do that way is no longer improved: new features are built for the integration. Next to one of these servers, add its **HA-MCP File & YAML Tools** entry, not **HA-MCP Server**.
 
 <details>
 <summary><b>🔌 Add the integration to an app, Docker or other server</b></summary>
@@ -300,7 +300,7 @@ ha-mcp is a standalone server built for **configuring, building, and debugging**
 
 HA-MCP brings the [Home Assistant Agent Skills](https://github.com/homeassistant-ai/skills) with it: guidance that teaches your assistant to prefer native options over templates, pick the right helper and choose the right automation mode. There is nothing to install.
 
-Your assistant reads them with the `ha_get_skill_guide` tool. By default, tools that change your configuration stay blocked until it has done so. The settings page lists them under **Strict best-practices mode**. Apps that support MCP resources can also read the skills as `skill://` resources.
+Your assistant reads them with the `ha_get_skill_guide` tool. By default, calling services and writing automations, scripts, scenes, helpers, dashboards or YAML stay blocked until it has done so. The settings page lists these tools under **Strict best-practices mode**. Apps that support MCP resources can also read the skills as `skill://` resources.
 
 ---
 
