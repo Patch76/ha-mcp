@@ -237,7 +237,7 @@ function getBadgeInfo(annotations: Record<string, any>) {
                     {/* Full description */}
                     <div>
                       <h3 class="text-xs font-medium text-slate-500 uppercase tracking-wider mb-1">Description</h3>
-                      <p class="desc-display text-sm text-slate-300 whitespace-pre-line">{tool.description}</p>
+                      <p class="desc-display break-words text-sm text-slate-300 whitespace-pre-line">{tool.description}</p>
                       <textarea
                         class="desc-edit hidden w-full bg-slate-900/50 border border-slate-700/50 text-slate-300 text-sm rounded-lg p-3 resize-none focus:outline-none focus:border-violet-500/50 focus:ring-1 focus:ring-violet-500/25 whitespace-pre-line"
                         rows="4"
@@ -271,7 +271,7 @@ function getBadgeInfo(annotations: Record<string, any>) {
                                 <span class="text-red-400 text-xs mt-0.5">required</span>
                               )}
                               <span class="text-slate-600">-</span>
-                              <span class="text-slate-400">
+                              <span class="min-w-0 break-words text-slate-400">
                                 {fold.folded ? (
                                   <details class="group inline">
                                     <summary class="cursor-pointer marker:text-slate-600">{fold.lead}<span class="group-open:hidden">…</span></summary>

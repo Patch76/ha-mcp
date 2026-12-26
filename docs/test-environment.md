@@ -102,7 +102,7 @@ Things to ask your AI:
 - *"Which automations do I have, and does any of them have a problem?"*
 
 The test home is in Amsterdam but uses the Toronto time zone, so its sunset comes
-in the morning.
+about six hours early by the clock, for example around 10:30 in December.
 
 This setup runs without the HA-MCP integration, so HA-MCP can do less here. For
 example, it cannot search the catalog of integrations. The dev environment below
