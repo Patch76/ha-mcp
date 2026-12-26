@@ -18,10 +18,8 @@
     <a href="https://homeassistant-ai.github.io/ha-mcp/"><img src="https://img.shields.io/badge/Website-docs-teal" alt="Website"></a>
   </p>
 
-  <p align="center">
-    <b>HA-MCP connects your AI assistant to Home Assistant.</b><br>
-    Say what you want in plain words, and Claude, ChatGPT or another assistant builds, changes and troubleshoots your smart home for you.
-  </p>
+  <p align="center"><b>HA-MCP connects your AI assistant to Home Assistant.</b></p>
+  <p align="center">Say what you want in plain words, and Claude, ChatGPT or another assistant builds, changes and troubleshoots your smart home for you.</p>
 
   <p align="center">
     <a href="https://my.home-assistant.io/redirect/marketplace_repository/?owner=homeassistant-ai&amp;repository=ha-mcp&amp;category=integration"><img src="https://my.home-assistant.io/badges/marketplace_repository.svg" alt="Open HA-MCP in the Home Assistant Marketplace" height="40"></a>
@@ -31,6 +29,11 @@
     <a href="https://homeassistant-ai.github.io/ha-mcp/setup/"><img src="https://img.shields.io/badge/Open_Setup_Wizard-4A90D9?style=for-the-badge" alt="Open Setup Wizard"></a>
   </p>
 </div>
+
+<!-- How this page is built. Please keep it friendly, inviting and simple.
+Top: one paragraph each for the key sentence, the explanation, the main button and the second way.
+Sections: a heading, one or two plain sentences, then the content. Details go into a collapsed block, long ones into docs/.
+Every main section starts after a horizontal line. A sentence above a button says what the button is for. -->
 
 ---
 
@@ -198,9 +201,7 @@ HA-MCP has its own settings page. There you choose which tools your assistant ma
 | **App (add-on)** | **Open Web UI** on the app's page | The app's **Configuration** tab |
 | **Docker or PyPI** | Your MCP URL with `/settings` at the end | Environment variables |
 
-More in the [FAQ](docs/FAQ.md#how-do-i-open-the-ha-mcp-settings-page).
-
-Having issues? Check the **[FAQ & Troubleshooting](https://homeassistant-ai.github.io/ha-mcp/faq/)**
+[More about the settings page](docs/FAQ.md#how-do-i-open-the-ha-mcp-settings-page). Having issues? The **[FAQ & Troubleshooting](https://homeassistant-ai.github.io/ha-mcp/faq/)** page can help.
 
 ---
 
@@ -281,21 +282,23 @@ Do not connect to my real Home Assistant.
 
 ## 🆚 ha-mcp vs. Home Assistant's built-in MCP Server
 
-Home Assistant ships its own [MCP Server integration](https://www.home-assistant.io/integrations/mcp_server/). It is built on the **Assist** pipeline, so a connected MCP client can read and control the entities you have exposed to Assist and run the intents Assist understands — handy for voice-style control of already-exposed devices.
+Home Assistant has its own [MCP server](https://www.home-assistant.io/integrations/mcp_server/), and it has grown a lot: with an administrator account, it now reaches far beyond voice control. HA-MCP goes further when you want your assistant to **build** things.
 
-ha-mcp is a standalone server built for **configuring, building, and debugging** your smart home, not just controlling it. On top of device control, it adds capabilities the built-in integration does not have:
-
-| Capability | Built-in MCP Server | ha-mcp |
+| What your assistant can do | Built-in MCP Server | HA-MCP |
 |------------|:-------------------:|:------:|
-| Control exposed devices, query states | Yes | Yes |
-| Entity scope | Only entities exposed to Assist | Everything in Home Assistant |
-| Create / edit automations, scripts, scenes | No | Yes |
-| Build & edit dashboards | No | Yes |
-| Debug automations from traces, read history & logs | No | Yes |
-| Manage helpers, areas, zones, labels, groups | No | Yes |
-| Backups, apps, Marketplace, device & entity registry | No | Yes |
+| Control devices and read their states | Yes | Yes |
+| Read history, logs and automation traces | Yes | Yes |
+| Organize areas, floors, labels, devices and entities | Yes | Yes |
+| Add integrations and fix repair issues | Yes | Yes |
+| Create and edit automations, scripts and scenes | No, it can only read them | Yes |
+| Build and edit dashboards | Only the Energy settings | Yes |
+| Create helpers | Some, such as groups and templates | Yes, also toggles, timers and schedules |
+| Look at camera pictures | No | Yes |
+| Install apps and Marketplace downloads | No | Yes |
 
-**Rule of thumb:** Use the built-in integration for voice-style control of devices you have already exposed; use ha-mcp when you want an AI assistant that can also build and maintain your Home Assistant setup.
+*Compared with Home Assistant 2026.12.*
+
+**Rule of thumb:** The built-in server is a good start for controlling, checking and organizing your home. Choose HA-MCP when your assistant should also build automations and dashboards for you.
 
 ---
 
@@ -359,6 +362,8 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 - **[Model Context Protocol](https://modelcontextprotocol.io/)**: Standardized AI-application communication
 - **[Claude Code](https://github.com/anthropics/claude-code)**: AI-powered coding assistant
 - **[PolicyLayer](https://policylayer.com/)**: Argument-path predicate DSL shape (`args.domain in [...]` with `eq`/`in`/`regex`/`contains`/`exists`/...) inspired the per-tool approval rule schema (#966).
+
+---
 
 ## 👥 Contributors
 
