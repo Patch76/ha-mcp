@@ -22,11 +22,13 @@ If you run the app, you don't also need `uvx`: that would start a second, separa
 
 | Feature | Built-in HA MCP | ha-mcp |
 |---------|-----------------|--------|
-| Tools | ~15 basic tools | 85 comprehensive tools |
-| Focus | Device control | Full system administration |
-| Automations | Limited | Create, edit, debug, trace |
-| Dashboards | No | Full dashboard management |
+| Tools | Two sets: Device control and Home Assistant (administrators only) | 85 comprehensive tools |
+| Focus | Controlling, checking and organizing your home | Full system administration |
+| Automations | Read, run and trace | Create, edit, debug, trace |
+| Dashboards | Energy settings only | Full dashboard management |
 | Cameras | No | Screenshot and analysis |
+
+Compared with Home Assistant 2026.12.
 
 Connecting an external client to ha-mcp through Home Assistant’s built-in MCP server (`/api/mcp` or `/api/mcp/<api-id>`) is not supported. The ha-mcp tools listed under **Settings → System → AI** are for Home Assistant conversation agents, including Assist chat and voice.
 
